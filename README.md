@@ -9,6 +9,12 @@ Author landing for open-source packages and plugins at
 - [pydump](https://ardavanshamroshan.github.io/pydump/) — terminal dump-and-die (`pydump-dd`)
 - [Filament File Explorer](https://ardavanshamroshan.github.io/filament-file-explorer/) — Filament plugin
 
+## Engineering and guides
+
+- [iSib Store](https://github.com/ardavanshamroshan/isib-store) — checkout case study
+- [Laravel for Go](https://github.com/laravel/go-framework/pull/730) — validation and replica lag
+- [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://github.com/ardavanshamroshan/model-routing)
+
 ## Local preview
 
 Open `index.html` in a browser, or serve the folder:
