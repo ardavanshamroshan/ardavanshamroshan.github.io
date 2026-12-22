@@ -1,29 +1,32 @@
-# Ardavan Shamroshan — GitHub Pages
+<div align="center">
+  <img src=".github/readme/banner.png" alt="Open source field guide" width="100%">
+</div>
 
-Author landing for open-source packages and plugins at
-[ardavanshamroshan.github.io](https://ardavanshamroshan.github.io/).
+# Ardavan Shamroshan’s packages and guides
 
-## Packages linked from this site
+[Browse the live directory](https://ardavanshamroshan.github.io/) · [GitHub profile](https://github.com/ardavanshamroshan) · [Portfolio](https://ardavanshamroshan.ir/)
 
-- [pydd](https://ardavanshamroshan.github.io/pydd/) — web dump-and-die (`pydd-web`)
-- [pydump](https://ardavanshamroshan.github.io/pydump/) — terminal dump-and-die (`pydump-dd`)
-- [Filament File Explorer](https://ardavanshamroshan.github.io/filament-file-explorer/) — Filament plugin
+## Choose a starting point
 
-## Engineering and guides
-
-- [iSib Store](https://github.com/ardavanshamroshan/isib-store) — checkout case study
-- [Laravel for Go](https://github.com/laravel/go-framework/pull/730) — validation and replica lag
-- [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://github.com/ardavanshamroshan/model-routing)
+| Task | Try this |
+| --- | --- |
+| Attach files to a Filament record | [Filament File Explorer](https://ardavanshamroshan.github.io/filament-file-explorer/) |
+| Find an Eloquent N+1 query | [Laravel Quality](https://github.com/ardavanshamroshan/laravel-quality) and its [runnable example](https://github.com/ardavanshamroshan/laravel-quality/tree/main/examples/orders) |
+| Explore distributed systems | [Checkout retries](https://github.com/ardavanshamroshan/isib-store) and [replica lag in Laravel for Go](https://github.com/laravel/go-framework/pull/730) |
+| Inspect a Python object | [pydd in the browser](https://ardavanshamroshan.github.io/pydd/) or [pydump in a terminal](https://ardavanshamroshan.github.io/pydump/) |
+| Study a transaction | [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/) and [System Design](https://ardavanshamroshan.github.io/system-design/) |
+| Explore AI workflows | [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://github.com/ardavanshamroshan/model-routing) |
 
 ## Local preview
 
-Open `index.html` in a browser, or serve the folder:
+From this checkout, serve the directory with Python 3.
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
+
+Open [the preview](http://127.0.0.1:8080/) and check the project cards on a narrow screen. Edit [index.html](index.html) to change the directory. Each linked project maintains its own documentation.
 
 ## Deploy
 
-This repository is the GitHub user site. Push to `main` and enable Pages from the
-root of `main`.
+GitHub Pages serves this user site from the root of `main`. After publishing, verify the [live directory](https://ardavanshamroshan.github.io/) and follow the changed links.
