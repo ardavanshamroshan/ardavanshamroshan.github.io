@@ -1,3 +1,4 @@
+import { bundle, controls } from './bundles.mjs'
 // Run from a checkout alongside the course repositories. Nothing is fetched at build time.
 import { readFileSync,writeFileSync,mkdirSync,cpSync,copyFileSync } from 'node:fs'
 import { join,dirname,resolve } from 'node:path'
@@ -14,9 +15,10 @@ const icons = (key,prefix) => `<link rel="icon" type="image/png" sizes="32x32" h
 <link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}library/marks/${key}.svg">
 <link rel="apple-touch-icon" href="${prefix}library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=language">
+const head=(prefix='',fa=false)=>`<link rel="stylesheet" href="${prefix}library/site.min.css?v=fast1">
+<link rel="preload" href="/library/${fa?'Estedad-Variable':'TimelessSans-Medium-B9ojBKWm'}.woff2" as="font" type="font/woff2" crossorigin>
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=directory';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=fast1';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
 function render(path,meta,repo,body,about=''){
   const base=repo?'/'+repo+'/':'/'
@@ -33,8 +35,7 @@ function render(path,meta,repo,body,about=''){
     mkdirSync(dir,{recursive:true})
     writeFileSync(join(dir,'index.html'),`${info}${icons(project(repo),prefix)}
 ${alternates}
-${head(prefix)}
-<link rel="stylesheet" href="${prefix}library/compact.css?v=directory">
+${head(prefix,fa)}
 </head><body id="top"><div class="journal" dir="${fa?'rtl':'ltr'}">
 ${header(repo,fa?base:base+'fa/',fa)}
 <main id="VPContent">${clean(home({...content,repo,about:fa&&about?read('about-fa.txt'):about}))}</main>
@@ -43,10 +44,16 @@ ${footer(fa)}
 `)
   }
 }
-copyFileSync(join(here,'controls.mjs'),join(hub,'library/controls.js'))
+const common=['library.css','compact.css']
+controls(join(hub,'library'),read('controls.mjs'))
+bundle(join(hub,'library'),common)
 render(hub,read('meta.txt'),'',data('directory'),read('about.txt'))
 if(process.argv.includes('--hub-only'))process.exit(0)
-const copy=dest=>cpSync(join(hub,'library'),join(dest,'library'),{recursive:true})
+const copy=(dest,entries=common)=>{
+  const dir=join(dest,'library')
+  cpSync(join(hub,'library'),dir,{recursive:true})
+  if(entries!==common)bundle(dir,entries)
+}
 const patterns=join(sibling('designpatterns'),'pages')
 copy(patterns)
 render(patterns,`<!doctype html><html lang="en"><head>
@@ -57,13 +64,13 @@ render(patterns,`<!doctype html><html lang="en"><head>
 for(const repo of ['database-engineering-fundumentals','system-design','ai-skills']){
   const root=join(sibling(repo),repo.startsWith('database-')?'docs-site':'docs')
   const theme=join(root,'.vitepress/theme')
-  copy(join(root,'public'))
+  copy(join(root,'public'),['reader-theme.css',...common])
   for(const name of ['Layout.vue','directory.json','persian.mjs','paths.css','breadcrumbs.mjs','library.mjs','controls.mjs'])
     copyFileSync(join(here,name),join(theme,name))
 }
 const plugin='filament-file-explorer'
 const docs=join(sibling(plugin),'docs')
-copy(docs)
+copy(docs,['library.css','reader-theme.css'])
 const parts=join(docs,'_library')
 mkdirSync(parts,{recursive:true})
 for(const [name,value] of Object.entries({
@@ -75,7 +82,7 @@ for(const [name,value] of Object.entries({
 import {packageHome} from './package.mjs'
 for(const name of ['pydd','pydump']){
   const root=join(sibling(name),'docs')
-  copy(root)
+  copy(root,['library.css'])
   for(const lang of ['en','fa']){
     const fa=lang==='fa'
     const base='/'+name+(fa?'/fa/':'/')
