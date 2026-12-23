@@ -16,7 +16,7 @@ const icons = (key,prefix) => `<link rel="icon" type="image/png" sizes="32x32" h
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
 const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=language">
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=language';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=directory';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
 function render(path,meta,repo,body,about=''){
   const base=repo?'/'+repo+'/':'/'
@@ -34,7 +34,7 @@ function render(path,meta,repo,body,about=''){
     writeFileSync(join(dir,'index.html'),`${info}${icons(project(repo),prefix)}
 ${alternates}
 ${head(prefix)}
-<link rel="stylesheet" href="${prefix}library/compact.css?v=search">
+<link rel="stylesheet" href="${prefix}library/compact.css?v=directory">
 </head><body id="top"><div class="journal" dir="${fa?'rtl':'ltr'}">
 ${header(repo,fa?base:base+'fa/',fa)}
 <main id="VPContent">${clean(home({...content,repo,about:fa&&about?read('about-fa.txt'):about}))}</main>
@@ -58,7 +58,7 @@ for(const repo of ['database-engineering-fundumentals','system-design','ai-skill
   const root=join(sibling(repo),repo.startsWith('database-')?'docs-site':'docs')
   const theme=join(root,'.vitepress/theme')
   copy(join(root,'public'))
-  for(const name of ['Layout.vue','paths.css','breadcrumbs.mjs','library.mjs','controls.mjs'])
+  for(const name of ['Layout.vue','directory.json','persian.mjs','paths.css','breadcrumbs.mjs','library.mjs','controls.mjs'])
     copyFileSync(join(here,name),join(theme,name))
 }
 const plugin='filament-file-explorer'
