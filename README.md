@@ -6,6 +6,12 @@
 
 [Browse the live directory](https://ardavanshamroshan.github.io/) · [GitHub profile](https://github.com/ardavanshamroshan) · [Portfolio](https://ardavanshamroshan.ir/)
 
+## Software Engineering
+
+[Explore the learning directory](https://ardavanshamroshan.github.io/#learning) or [request access](mailto:ardavanshamroshan@yahoo.com?subject=Software%20Engineering%20access) to the full 19-track platform at [learn.ardavanshamroshan.ir](https://learn.ardavanshamroshan.ir/). The curriculum is available in English and Persian.
+
+Start free with [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/), [System Design](https://ardavanshamroshan.github.io/system-design/labs/notification), [SOLID in Python](https://github.com/ardavanshamroshan/designpatterns) or [AI Skills](https://ardavanshamroshan.github.io/ai-skills/).
+
 ## Choose a starting point
 
 | Task | Try this |

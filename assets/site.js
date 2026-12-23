@@ -3,7 +3,7 @@
     "Open source author",
     "Laravel & Filament plugins",
     "Python DX utilities",
-    "Full-stack builder",
+    "Go & Laravel backend engineer",
   ];
 
   const typedEl = document.querySelector("[data-typed]");
