@@ -9,17 +9,16 @@ const sibling=name=>resolve(hub,'..',name)
 const read=name=>readFileSync(join(here,name),'utf8')
 const data=name=>JSON.parse(read(name+'.json'))
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css">
+const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=journal">
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=journal';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
 const render=(path,meta,repo,body,about='')=>writeFileSync(join(path,'index.html'),`${meta}${head()}
-</head><body class="dl-static" id="top">
-<a class="dl-skip" href="#home">Skip to content</a>
+</head><body id="top"><div class="journal">
 ${header(repo)}
-<main>${clean(home(body))}${about}</main>
+<main id="VPContent">${clean(home({...body,about,heading:repo?'Design lessons':'Developer resources'}))}</main>
 ${footer()}
-</body></html>
+</div></body></html>
 `)
 copyFileSync(join(here,'controls.mjs'),join(hub,'library/controls.js'))
 render(hub,read('meta.txt'),'',data('directory'),read('about.txt'))
@@ -45,5 +44,15 @@ copy(docs)
 const parts=join(docs,'_library')
 mkdirSync(parts,{recursive:true})
 for(const [name,value] of Object.entries({
-  head:head(),guide:head('../'),header:header(plugin),home:home(data('filament')),footer:footer()
+  head:head(),guide:head('../'),header:header(plugin),home:home({...data('filament'),heading:'Plugin guides'}),footer:footer()
 }))writeFileSync(join(parts,name+'.txt'),clean(value)+'\n')
+import {packageHome} from './package.mjs'
+for(const name of ['pydd','pydump']){
+  const root=join(sibling(name),'docs')
+  copy(root)
+  for(const lang of ['en','fa']){
+    const fa=lang==='fa'
+    const content=header(name,fa?'../':'fa/',fa)+home(packageHome(name,fa))+footer(fa)
+    writeFileSync(join(root,'overrides/partials/journal-'+lang+'.html'),clean(content)+'\n')
+  }
+}

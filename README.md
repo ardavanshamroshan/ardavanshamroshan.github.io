@@ -35,11 +35,13 @@ Open [the preview](http://127.0.0.1:8080/) and check the directory links on a na
 
 ## Shared documentation template
 
+The landing pages use the Software Engineering [journal](library/home.css) and [shortcut styles](library/learning-paths.css). The lessons use the [reader theme](library/reader-theme.css). The local [typefaces](library/reference-type.css) keep the title, reading text and monospace labels consistent. The [adapter](library/library.css) isolates this styling from framework defaults. Keep the same typography and responsive breakpoints when editing the templates.
+
 The [renderer](template/library.mjs), [controls](template/controls.mjs) and [stylesheet](library/library.css) define the shared navigation and course layout. The [Vue layout](template/Layout.vue) and [reader styles](template/paths.css) adapt it to VitePress. Each course owns its lesson list and shortcut labels in the home page front matter.
 
-To update the family, check out `system-design`, `ai-skills`, `database-engineering-fundumentals`, `designpatterns` and `filament-file-explorer` next to this repository. Run `node template/sync.mjs`, then `python3 ../filament-file-explorer/docs/_build.py`. Review the changes and build each course before publishing. The sync command writes local copies into these checkouts. It never pushes changes. Each published site serves its own assets.
+To update the family, check out `system-design`, `ai-skills`, `database-engineering-fundumentals`, `designpatterns`, `filament-file-explorer`, `pydd` and `pydump` next to this repository. Run `node template/sync.mjs`, then `python3 ../filament-file-explorer/docs/_build.py`. Review the changes and build each course before publishing. The sync command writes local copies into these checkouts. It never pushes changes. Each published site serves its own assets.
 
-The Design Patterns landing page links into System Design. The Filament plugin overrides the shared color and font settings in its own stylesheet. The two Python packages use MkDocs Material and share a separate stylesheet in their documentation trees.
+The Design Patterns landing page links into System Design. The Filament plugin overrides the shared color and font settings in its own stylesheet. Both Python packages use the same journal markup and a MkDocs Material reader. Build each with `mkdocs build --strict`. Keep the language-specific home partials generated from [package.mjs](template/package.mjs).
 
 ## Deploy
 
