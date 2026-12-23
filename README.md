@@ -50,3 +50,11 @@ The Design Patterns landing page links into System Design. The Filament plugin o
 ## Deploy
 
 GitHub Pages serves this user site from the root of `main`. After publishing, verify the [live directory](https://ardavanshamroshan.github.io/) and follow the changed links.
+
+## Persian pages
+
+The Persian locale owns the document direction. Keep code, command names and English-only cells left to right. Edit [Persian styles](library/persian.css), the [VitePress text renderer](template/bidi.mjs) and the [MkDocs hooks](template/persian_docs.py) here before syncing the sites. The hooks run during the build so the text is readable before JavaScript starts.
+
+The shared [Persian font](library/persian.woff2) retains the Estedad weight axis and uses the default kashida length. To regenerate it from the original, run `python3 template/persian_font.py` with FontTools and Brotli installed. Run `node template/sync.mjs` after rebuilding the font.
+
+Check a Persian article at 320 px and desktop width. The sidebar and search belong on the right, with the page outline on the left. Check the order of inline commands and version numbers, paste a Persian query, then switch to an English lesson.

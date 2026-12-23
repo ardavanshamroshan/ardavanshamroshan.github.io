@@ -15,10 +15,10 @@ const icons = (key,prefix) => `<link rel="icon" type="image/png" sizes="32x32" h
 <link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}library/marks/${key}.svg">
 <link rel="apple-touch-icon" href="${prefix}library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='',fa=false)=>`<link rel="stylesheet" href="${prefix}library/site.min.css?v=fast1">
-<link rel="preload" href="/library/${fa?'Estedad-Variable':'TimelessSans-Medium-B9ojBKWm'}.woff2" as="font" type="font/woff2" crossorigin>
+const head=(prefix='',fa=false)=>`<link rel="stylesheet" href="${prefix}library/site.min.css?v=fa2">
+<link rel="preload" href="/library/${fa?'persian':'TimelessSans-Medium-B9ojBKWm'}.woff2" as="font" type="font/woff2" crossorigin>
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=fast1';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=fa2';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
 function render(path,meta,repo,body,about=''){
   const base=repo?'/'+repo+'/':'/'
@@ -44,7 +44,7 @@ ${footer(fa)}
 `)
   }
 }
-const common=['library.css','compact.css']
+const common=['library.css','compact.css','persian.css']
 controls(join(hub,'library'),read('controls.mjs'))
 bundle(join(hub,'library'),common)
 render(hub,read('meta.txt'),'',data('directory'),read('about.txt'))
@@ -56,7 +56,7 @@ const copy=(dest,entries=common)=>{
 }
 const patterns=join(sibling('designpatterns'),'pages')
 copy(patterns)
-render(patterns,`<!doctype html><html lang="en"><head>
+render(patterns,`<!doctype html><html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design Patterns · Developer library</title>
 <meta name="description" content="Free System Design lessons and five runnable Python examples of SOLID principles.">
@@ -65,7 +65,7 @@ for(const repo of ['database-engineering-fundumentals','system-design','ai-skill
   const root=join(sibling(repo),repo.startsWith('database-')?'docs-site':'docs')
   const theme=join(root,'.vitepress/theme')
   copy(join(root,'public'),['reader-theme.css',...common])
-  for(const name of ['Layout.vue','directory.json','persian.mjs','paths.css','breadcrumbs.mjs','library.mjs','controls.mjs'])
+  for(const name of ['Layout.vue','directory.json','persian.mjs','paths.css','breadcrumbs.mjs','library.mjs','controls.mjs','bidi.mjs'])
     copyFileSync(join(here,name),join(theme,name))
 }
 const plugin='filament-file-explorer'
@@ -82,7 +82,8 @@ for(const [name,value] of Object.entries({
 import {packageHome} from './package.mjs'
 for(const name of ['pydd','pydump']){
   const root=join(sibling(name),'docs')
-  copy(root,['library.css'])
+  copy(root,['library.css','../stylesheets/library.css','compact.css','persian.css'])
+  copyFileSync(join(here,'persian_docs.py'),join(sibling(name),'persian_docs.py'))
   for(const lang of ['en','fa']){
     const fa=lang==='fa'
     const base='/'+name+(fa?'/fa/':'/')
