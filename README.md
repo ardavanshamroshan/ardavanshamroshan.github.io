@@ -6,9 +6,9 @@
 
 [Browse the live directory](https://ardavanshamroshan.github.io/) · [GitHub profile](https://github.com/ardavanshamroshan) · [Portfolio](https://ardavanshamroshan.ir/)
 
-## Software Engineering
+## Free GitHub courses
 
-[Explore the learning directory](https://ardavanshamroshan.github.io/#learning) or [request access](mailto:ardavanshamroshan@yahoo.com?subject=Software%20Engineering%20access) to the full 19-track platform at [learn.ardavanshamroshan.ir](https://learn.ardavanshamroshan.ir/). The curriculum is available in English and Persian.
+[Browse the four free courses](https://ardavanshamroshan.github.io/#learning). Each one includes a guide or runnable examples.
 
 Start free with [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/), [System Design](https://ardavanshamroshan.github.io/system-design/labs/notification), [SOLID in Python](https://github.com/ardavanshamroshan/designpatterns) or [AI Skills](https://ardavanshamroshan.github.io/ai-skills/).
 
@@ -31,7 +31,7 @@ From this checkout, serve the directory with Python 3.
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open [the preview](http://127.0.0.1:8080/) and check the project cards on a narrow screen. Edit [index.html](index.html) to change the directory. Each linked project maintains its own documentation.
+Open [the preview](http://127.0.0.1:8080/) and check the directory links on a narrow screen. Edit [index.html](index.html) to change the directory. Each linked project maintains its own documentation.
 
 ## Deploy
 

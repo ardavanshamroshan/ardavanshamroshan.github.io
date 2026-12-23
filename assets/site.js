@@ -1,87 +1,70 @@
-(() => {
-  const roles = [
-    "Open source author",
-    "Laravel & Filament plugins",
-    "Python DX utilities",
-    "Go & Laravel backend engineer",
-  ];
+const root = document.documentElement
+const theme = document.querySelector('#theme')
+function updateTheme() {
+  const dark = root.classList.contains('dark')
+  theme.setAttribute('aria-pressed', String(dark))
+  theme.title = dark ? 'Use light theme' : 'Use dark theme'
+}
+theme.onclick = () => {
+  root.classList.toggle('dark')
+  updateTheme()
+  try { localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light') } catch {}
+}
+updateTheme()
 
-  const typedEl = document.querySelector("[data-typed]");
-  const yearEl = document.querySelector("[data-year]");
-  const header = document.querySelector(".site-header");
-  const themeToggle = document.querySelector("[data-theme-toggle]");
-  const menuToggle = document.querySelector("[data-menu-toggle]");
-  const mobileNav = document.querySelector("[data-mobile-nav]");
+const buttons = document.querySelectorAll('[data-filter]')
+function filter(name) {
+  document.querySelectorAll('.collection').forEach(section => {
+    section.hidden = name !== 'all' && section.id !== name
+  })
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === name)))
+}
+buttons.forEach(b => b.onclick = () => filter(b.dataset.filter))
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => filter('all')))
+window.addEventListener('hashchange', () => {
+  filter('all')
+  document.getElementById(location.hash.slice(1))?.scrollIntoView()
+})
 
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
+const dialog = document.querySelector('dialog')
+const input = dialog.querySelector('input')
+const results = dialog.querySelector('.matches')
+const entries = [...document.querySelectorAll('.entry')]
+function search() {
+  const text = input.value.toLowerCase().trim()
+  results.replaceChildren()
+  entries.filter(a => a.textContent.toLowerCase().includes(text)).forEach(a => {
+    const link = document.createElement('a')
+    link.href = a.href
+    link.textContent = a.querySelector('h3').textContent + ' ↗'
+    results.append(link)
+  })
+  if (!results.childElementCount) results.textContent = 'No results. Try SQL, Python or Laravel.'
+}
+function openSearch() {
+  input.value = ''
+  search()
+  dialog.showModal()
+  input.focus()
+}
+document.querySelector('#find').onclick = openSearch
+input.oninput = search
+dialog.querySelector('form').onsubmit = e => {
+  if (document.activeElement === input && input.value.trim()) {
+    e.preventDefault()
+    results.querySelector('a')?.click()
   }
-
-  let roleIndex = 0;
-  let letterCount = 0;
-  let deleting = false;
-
-  const tick = () => {
-    if (!typedEl) return;
-
-    const current = roles[roleIndex];
-    const done = letterCount === current.length;
-    const empty = letterCount === 0;
-    const delay = done && !deleting ? 1200 : deleting ? 34 : 58;
-
-    window.setTimeout(() => {
-      if (done && !deleting) {
-        deleting = true;
-        tick();
-        return;
-      }
-
-      if (deleting && empty) {
-        deleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        tick();
-        return;
-      }
-
-      letterCount += deleting ? -1 : 1;
-      typedEl.textContent = current.slice(0, letterCount);
-      tick();
-    }, delay);
-  };
-
-  tick();
-
-  const onScroll = () => {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-  };
-
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  themeToggle?.addEventListener("click", () => {
-    const nextDark = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", nextDark);
-    localStorage.setItem("theme", nextDark ? "dark" : "light");
-  });
-
-  // Migrate first visit / old system preference into dark default
-  if (!localStorage.getItem("theme")) {
-    localStorage.setItem("theme", "dark");
+}
+dialog.onclick = e => { if (e.target === dialog) dialog.close() }
+document.addEventListener('keydown', e => {
+  if (!dialog.open && (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key === 'k'))) {
+    e.preventDefault()
+    openSearch()
   }
-
-  menuToggle?.addEventListener("click", () => {
-    if (!mobileNav) return;
-    const open = mobileNav.hasAttribute("hidden");
-    if (open) mobileNav.removeAttribute("hidden");
-    else mobileNav.setAttribute("hidden", "");
-    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-
-  mobileNav?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.setAttribute("hidden", "");
-      menuToggle?.setAttribute("aria-label", "Open menu");
-    });
-  });
-})();
+})
+input.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    dialog.close()
+  }
+})
