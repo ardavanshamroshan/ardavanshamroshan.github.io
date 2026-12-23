@@ -16,7 +16,7 @@ export function packageHome(name,fa) {
     const tab=t(en,ir)
     return {id,tab,items:range.map(i=>{const [a,b,c,d,url]=topics[i];return [t(a,b),t(c,d),tab,url]})}
   }
-  const sections=[group('start','Setup','نصب',[0,1]),group('examples','Examples','نمونه‌ها',[2,3])]
+  const sections=[group('start','Setup','راه‌اندازی',[0,1]),group('examples','Examples','نمونه‌ها',[2,3])]
   if(web)sections.push(group('frameworks-list','Frameworks','فریم‌ورک‌ها',[7,8,9]))
   sections.push(group('reference','Reference','مرجع',[4,5,6]))
   return {fa,title:name,heading:t('Python guides','راهنماهای پایتون'),

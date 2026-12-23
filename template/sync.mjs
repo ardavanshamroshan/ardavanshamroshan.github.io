@@ -2,6 +2,7 @@
 import { readFileSync,writeFileSync,mkdirSync,cpSync,copyFileSync } from 'node:fs'
 import { join,dirname,resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ancestry, breadcrumb } from './breadcrumbs.mjs'
 import { home,header,footer,project } from './library.mjs'
 const here=dirname(fileURLToPath(import.meta.url))
 const hub=resolve(here,'..')
@@ -12,13 +13,13 @@ const icons = key => `<link rel="icon" type="image/png" sizes="32x32" href="libr
 <link rel="icon" type="image/svg+xml" sizes="any" href="library/marks/${key}.svg">
 <link rel="apple-touch-icon" href="library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=compact">
+const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=paths">
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=compact';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=paths';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
 const render=(path,meta,repo,body,about='')=>writeFileSync(join(path,'index.html'),`${meta}${icons(project(repo))}
 ${head()}
-<link rel="stylesheet" href="library/compact.css">
+<link rel="stylesheet" href="library/compact.css?v=paths">
 </head><body id="top"><div class="journal">
 ${header(repo)}
 <main id="VPContent">${clean(home({...body,repo,about,heading:repo?'Design lessons':'Developer resources'}))}</main>
@@ -40,7 +41,7 @@ for(const repo of ['database-engineering-fundumentals','system-design','ai-skill
   const root=join(sibling(repo),repo.startsWith('database-')?'docs-site':'docs')
   const theme=join(root,'.vitepress/theme')
   copy(join(root,'public'))
-  for(const name of ['Layout.vue','paths.css','library.mjs','controls.mjs'])
+  for(const name of ['Layout.vue','paths.css','breadcrumbs.mjs','library.mjs','controls.mjs'])
     copyFileSync(join(here,name),join(theme,name))
 }
 const plugin='filament-file-explorer'
@@ -49,6 +50,9 @@ copy(docs)
 const parts=join(docs,'_library')
 mkdirSync(parts,{recursive:true})
 for(const [name,value] of Object.entries({
+  guideTrail:breadcrumb([...ancestry(plugin,false),[data('filament').title,'../'],['Reference','../#reference']],'Overview'),
+  guideGroups:JSON.stringify(Object.fromEntries(data('filament').sections.flatMap(section=>
+    section.items.map(item=>[item[3].split('#')[1],[section.tab,section.id]])))),
   head:head(),guide:head('../'),header:header(plugin),home:home({...data('filament'),repo:plugin,heading:'Plugin guides'}),footer:footer()
 }))writeFileSync(join(parts,name+'.txt'),clean(value)+'\n')
 import {packageHome} from './package.mjs'
@@ -57,6 +61,16 @@ for(const name of ['pydd','pydump']){
   copy(root)
   for(const lang of ['en','fa']){
     const fa=lang==='fa'
+    const base='/'+name+(fa?'/fa/':'/')
+    const parents=[...ancestry(name,fa),[name,base]]
+    const groups=packageHome(name,fa).sections.map(({id,tab,items},index)=>{
+      const paths=items.map(item=>item[3])
+      return `{% ${index?'elif':'if'} path in ${JSON.stringify(paths)} %}\n`+
+        breadcrumb([...parents,[tab,base+'#'+id]],'{{ page.title | e }}',fa)
+    })
+    const fallback=breadcrumb(parents,"{{ page.title | e if page else '404' }}",fa)
+    const trails=`{% set path = page.url.removeprefix('fa/') if page else '' %}\n${groups.join('\n')}\n{% else %}\n${fallback}\n{% endif %}\n`
+    writeFileSync(join(root,'overrides/partials/trail-'+lang+'.html'),trails)
     const content=header(name,fa?'../':'fa/',fa)+home({...packageHome(name,fa),repo:name})+footer(fa)
     writeFileSync(join(root,'overrides/partials/journal-'+lang+'.html'),clean(content)+'\n')
   }
