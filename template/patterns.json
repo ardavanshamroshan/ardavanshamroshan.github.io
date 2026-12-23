@@ -1,0 +1,93 @@
+{
+  "title": "Design Patterns",
+  "description": "Study design decisions in System Design, then run five Python examples to see where SOLID principles change the code.",
+  "cta": [
+    "Start reading",
+    "/system-design/design/design-patterns"
+  ],
+  "quick": [
+    [
+      "Principles",
+      "Study trade-offs",
+      "/system-design/design/principles",
+      2
+    ],
+    [
+      "SOLID",
+      "Separate concerns",
+      "/system-design/design/gof/solid/srp",
+      1
+    ],
+    [
+      "Factory Method",
+      "Create objects",
+      "/system-design/design/gof/creational/factory-method",
+      4
+    ],
+    [
+      "Python",
+      "Run five examples",
+      "https://github.com/ardavanshamroshan/designpatterns#check-all-five-examples",
+      6
+    ]
+  ],
+  "sections": [
+    {
+      "id": "principles",
+      "name": "Design principles",
+      "tab": "Principles",
+      "items": [
+        [
+          "Design principles",
+          "Decide which responsibilities belong together.",
+          "System Design",
+          "/system-design/design/principles"
+        ],
+        [
+          "Single responsibility",
+          "Identify independent reasons to change a class.",
+          "SOLID",
+          "/system-design/design/gof/solid/srp"
+        ]
+      ]
+    },
+    {
+      "id": "patterns",
+      "name": "Pattern catalog",
+      "tab": "Patterns",
+      "items": [
+        [
+          "Design patterns",
+          "Decide when a pattern will simplify your code.",
+          "Overview",
+          "/system-design/design/design-patterns"
+        ],
+        [
+          "Gang of Four",
+          "Explore the pattern families and their uses.",
+          "Reference",
+          "/system-design/design/gof/"
+        ],
+        [
+          "Factory Method",
+          "Delegate object creation to a subclass.",
+          "Creational",
+          "/system-design/design/gof/creational/factory-method"
+        ]
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "Practice in Python",
+      "tab": "Practice",
+      "items": [
+        [
+          "Five SOLID examples",
+          "Run the Python examples and compare their behavior.",
+          "GitHub",
+          "https://github.com/ardavanshamroshan/designpatterns#check-all-five-examples"
+        ]
+      ]
+    }
+  ]
+}

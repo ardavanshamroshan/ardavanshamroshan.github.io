@@ -23,122 +23,99 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="assets/site.css?v=paths2">
-    <script>try { if (localStorage.getItem('theme')==='dark') document.documentElement.classList.add('dark') } catch {}</script>
-    <script defer src="assets/site.js?v=paths2"></script>
-  </head>
-  <body id="top">
-    <a class="skip" href="#learning">Skip to courses</a>
-    <header class="mast"><div class="frame bar">
-      <a class="brand" href="#top"><img src="assets/images/me-320.webp" alt="" width="34" height="34">Ardavan Shamroshan</a>
-      <nav aria-label="Primary">
-        <a href="#learning">Courses</a><a href="#packages">Packages</a><a href="#docs">Guides</a><a href="#about">About</a>
-      </nav>
-      <button id="find" aria-label="Search the directory"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><span>Search</span><kbd>/</kbd></button>
-      <button id="theme" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg></button>
-      <a class="black" href="https://github.com/ardavanshamroshan">GitHub ↗</a>
-    </div></header>
-    <main class="frame">
-      <section id="home" class="hero">
-        <h1>Developer library<span>.</span></h1>
-        <div><p>Explore my free GitHub courses, open-source packages and engineering guides. Start with a problem you can reproduce on your machine.</p>
-        <a class="cta" href="#learning">Browse courses <span>↓</span></a></div>
-      </section>
-      <nav class="quick" aria-label="Try an exercise">
-        <a href="https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/02-acid"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span>Database Engineering</span><strong>Trace a transfer ↗</strong></a>
-        <a href="https://ardavanshamroshan.github.io/system-design/labs/notification"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6H8zM3 15h7v6H3zM14 15h7v6h-7zM12 9v3m-6 3v-3h12v3"/></svg><span>System Design</span><strong>Retry a notification ↗</strong></a>
-        <a href="https://github.com/ardavanshamroshan/designpatterns#check-all-five-examples"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>SOLID in Python</span><strong>Test a substitution ↗</strong></a>
-        <a href="https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c0 5-2 8-7 9 5 1 7 4 7 9 1-5 3-8 8-9-5-1-7-4-8-9ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg><span>AI Skills</span><strong>Cut 21 queries to 2 ↗</strong></a>
-      </nav>
-      <div class="tabs" aria-label="Filter directory" role="group">
-        <button data-filter="all" aria-pressed="true">All topics</button>
-        <button data-filter="learning" aria-pressed="false">Free courses</button>
-        <button data-filter="packages" aria-pressed="false">Packages</button>
-        <button data-filter="docs" aria-pressed="false">Guides</button>
-      </div>
-      <section class="collection" id="learning">
-        <span id="free"></span>
-        <header><h2>Free GitHub courses</h2><small>In reading order ↓</small></header>
-        <ol>
-          <li><a class="entry" href="https://ardavanshamroshan.github.io/database-engineering-fundumentals/">
-            <span class="num" aria-hidden="true">01</span>
-            <div><h3>Database Engineering</h3><p>Roll back a bank transfer and check both balances. Then explore indexing, concurrent reservations and replica lag.</p></div>
-            <small>SQL · 4 labs</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://ardavanshamroshan.github.io/system-design/">
-            <span class="num" aria-hidden="true">02</span>
-            <div><h3>System Design</h3><p>Run nine tests to see how a worker crash can deliver one reminder twice. Follow the event across a service boundary.</p></div>
-            <small>Python · SQLite</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://github.com/ardavanshamroshan/designpatterns">
-            <span class="num" aria-hidden="true">03</span>
-            <div><h3>SOLID in Python</h3><p>Can a square replace a rectangle? Use five runnable examples to test the assumptions a caller makes.</p></div>
-            <small>Python · 5 examples</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://ardavanshamroshan.github.io/ai-skills/">
-            <span class="num" aria-hidden="true">04</span>
-            <div><h3>AI Skills</h3><p>Review a Laravel change, measure the query count and explore workflows for Codex and Cursor.</p></div>
-            <small>Laravel · AI</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-        </ol>
-      </section>
-      <section class="collection" id="packages">
-        <header><h2>Packages</h2><small>Installation &amp; docs</small></header>
-        <ol>
-          <li><a class="entry" href="https://ardavanshamroshan.github.io/filament-file-explorer/">
-            <span class="num" aria-hidden="true">01</span>
-            <div><h3>Filament File Explorer</h3><p>Browse, upload and attach files in Filament with Spatie Media Library.</p><code>composer require ardavan/filament-file-explorer</code></div>
-            <small>Filament · PHP</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://ardavanshamroshan.github.io/pydd/">
-            <span class="num" aria-hidden="true">02</span>
-            <div><h3>pydd</h3><p>Inspect a Python object in the browser during a Django, Flask or FastAPI request.</p><code>pip install pydd-web</code></div>
-            <small>Web · Python</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://ardavanshamroshan.github.io/pydump/">
-            <span class="num" aria-hidden="true">03</span>
-            <div><h3>pydump</h3><p>Inspect nested variables and stop execution in the terminal.</p><code>pip install pydump-dd</code></div>
-            <small>CLI · Python</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-        </ol>
-      </section>
-      <section class="collection" id="docs">
-        <header><h2>Engineering guides</h2><small>Projects &amp; contributions</small></header>
-        <ol>
-          <li><a class="entry" href="https://github.com/ardavanshamroshan/laravel-quality">
-            <span class="num" aria-hidden="true">01</span>
-            <div><h3>Laravel Quality</h3><p>Run the Eloquent orders example and review a pull request for repeated queries.</p></div>
-            <small>AI skill</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://github.com/ardavanshamroshan/isib-store">
-            <span class="num" aria-hidden="true">02</span>
-            <div><h3>iSib Store</h3><p>Follow a checkout retry through a distributed commerce system.</p></div>
-            <small>Case study</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://github.com/laravel/go-framework/pull/730">
-            <span class="num" aria-hidden="true">03</span>
-            <div><h3>Laravel for Go</h3><p>Read my framework proposal for handling replica lag after a write.</p></div>
-            <small>Contribution</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-          <li><a class="entry" href="https://github.com/ardavanshamroshan/model-routing">
-            <span class="num" aria-hidden="true">04</span>
-            <div><h3>Model Routing</h3><p>Choose a model and reasoning level for a coding task, then review the recommendation.</p></div>
-            <small>AI skill</small><span class="arrow" aria-hidden="true">↗</span>
-          </a></li>
-        </ol>
-      </section>
-      <section id="about">
+<link rel="stylesheet" href="library/library.css">
+<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+<script type="module">import {connect} from './library/controls.js';connect()</script>
+</head><body class="dl-static" id="top">
+<a class="dl-skip" href="#home">Skip to content</a>
+<header class="dl-nav dl" dir="ltr"><div class="dl-wrap dl-bar">
+    <a class="dl-brand" href="/" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6-.8 9 1.5 3-2.3 6-2.5 9-1.5v13c-3-1-6-.8-9 1.5-3-2.3-6-2.5-9-1.5zM12 7v13"/></svg>Developer library</a>
+    <nav id="dl-links" aria-label="Sections"><a href="/#learning" target="_self">Courses</a><a href="/#packages" target="_self">Packages</a><a href="/#docs" target="_self">Guides</a><a href="/#about" target="_self">About</a></nav>
+    <button class="dl-find" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><span>Search</span><kbd>/</kbd></button>
+    <details class="dl-languages"><summary aria-label="Languages" title="Languages"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18"/></svg></summary><div><a target="_self" href="/system-design/fa/">طراحی سیستم</a><a target="_self" href="/ai-skills/fa/">مهارت‌های AI</a><a target="_self" href="/pydd/fa/">pydd · فارسی</a><a target="_self" href="/pydump/fa/">pydump · فارسی</a></div></details>
+    <button class="dl-theme" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+    <a class="dl-git" href="https://github.com/ardavanshamroshan">GitHub ↗</a>
+    <button class="dl-menu" aria-label="Menu" aria-expanded="false" aria-controls="dl-links"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div></header>
+<main><div class="dl dl-home dl-wrap" dir="ltr">
+   <section id="home" class="dl-hero">
+    <h1>Developer library<span>.</span></h1>
+    <div><p>Free courses, open-source packages and practical guides by Ardavan Shamroshan. Start with a lab or explore the source on GitHub.</p><a class="dl-cta" target="_self" href="#learning">Browse courses <span>↓</span></a></div>
+   </section>
+   <nav class="dl-quick" aria-label="Shortcuts">
+    <a href="/database-engineering-fundumentals/fundamentals/02-acid" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span>Databases</span><strong>Trace a transfer ↗</strong></a>
+    <a href="/system-design/labs/notification" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6H8zM3 15h7v6H3zM14 15h7v6h-7zM12 9v3m-6 3v-3h12v3"/></svg><span>System Design</span><strong>Retry a job ↗</strong></a>
+    <a href="/designpatterns/" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Design Patterns</span><strong>Study SOLID ↗</strong></a>
+    <a href="/ai-skills/skills/laravel-quality" target="_self"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3c0 5-2 8-7 9 5 1 7 4 7 9 1-5 3-8 8-9-5-1-7-4-8-9ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg><span>AI Skills</span><strong>Reduce queries ↗</strong></a>
+   </nav>
+   <div class="dl-tabs" role="group" aria-label="Filter">
+    <button data-filter="all" aria-pressed="true">All topics</button>
+    <button data-filter="learning" aria-pressed="false">Courses</button><button data-filter="packages" aria-pressed="false">Packages</button><button data-filter="docs" aria-pressed="false">Guides</button>
+   </div>
+   <section class="dl-group" id="learning">
+    <span id="free"></span>
+    <header><h2>Free GitHub courses</h2><small>In reading order ↓</small></header>
+    <ol><li><a class="dl-entry" target="_self" href="/database-engineering-fundumentals/">
+      <small aria-hidden="true">01</small>
+      <div><h3>Database Engineering</h3><p>Roll back a bank transfer and check both balances. Then explore indexing, concurrent reservations and replica lag.</p></div>
+      <small>SQL · 4 labs</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="/system-design/">
+      <small aria-hidden="true">02</small>
+      <div><h3>System Design</h3><p>Run nine tests to see how a worker crash can deliver one reminder twice. Follow the event across a service boundary.</p></div>
+      <small>Python · SQLite</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="/designpatterns/">
+      <small aria-hidden="true">03</small>
+      <div><h3>Design Patterns</h3><p>Can a square replace a rectangle? Use five runnable examples to test the assumptions a caller makes.</p></div>
+      <small>Python · 5 examples</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="/ai-skills/">
+      <small aria-hidden="true">04</small>
+      <div><h3>AI Skills</h3><p>Review a Laravel change, measure the query count and explore workflows for Codex and Cursor.</p></div>
+      <small>Laravel · AI</small><span aria-hidden="true">↗</span>
+    </a></li></ol>
+   </section><section class="dl-group" id="packages">
+
+    <header><h2>Open-source packages</h2><small>In reading order ↓</small></header>
+    <ol><li><a class="dl-entry" target="_self" href="/filament-file-explorer/">
+      <small aria-hidden="true">01</small>
+      <div><h3>Filament File Explorer</h3><p>Browse, upload and attach files in Filament with Spatie Media Library.</p><code>composer require ardavan/filament-file-explorer</code></div>
+      <small>Filament · PHP</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="/pydd/">
+      <small aria-hidden="true">02</small>
+      <div><h3>pydd</h3><p>Inspect a Python object in the browser during a Django, Flask or FastAPI request.</p><code>pip install pydd-web</code></div>
+      <small>Web · Python</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="/pydump/">
+      <small aria-hidden="true">03</small>
+      <div><h3>pydump</h3><p>Inspect nested variables and stop execution in the terminal.</p><code>pip install pydump-dd</code></div>
+      <small>CLI · Python</small><span aria-hidden="true">↗</span>
+    </a></li></ol>
+   </section><section class="dl-group" id="docs">
+
+    <header><h2>Engineering guides</h2><small>In reading order ↓</small></header>
+    <ol><li><a class="dl-entry" target="_self" href="https://github.com/ardavanshamroshan/laravel-quality">
+      <small aria-hidden="true">01</small>
+      <div><h3>Laravel Quality</h3><p>Run the Eloquent orders example and review a pull request for repeated queries.</p></div>
+      <small>AI skill</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="https://github.com/ardavanshamroshan/isib-store">
+      <small aria-hidden="true">02</small>
+      <div><h3>iSib Store</h3><p>Follow a checkout retry through a distributed commerce system.</p></div>
+      <small>Case study</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="https://github.com/laravel/go-framework/pull/730">
+      <small aria-hidden="true">03</small>
+      <div><h3>Laravel for Go</h3><p>Read my framework proposal for handling replica lag after a write.</p></div>
+      <small>Contribution</small><span aria-hidden="true">↗</span>
+    </a></li><li><a class="dl-entry" target="_self" href="https://github.com/ardavanshamroshan/model-routing">
+      <small aria-hidden="true">04</small>
+      <div><h3>Model Routing</h3><p>Choose a model and reasoning level for a coding task, then review the recommendation.</p></div>
+      <small>AI skill</small><span aria-hidden="true">↗</span>
+    </a></li></ol>
+   </section>
+  </div><section class="dl dl-wrap dl-about" id="about">
         <img src="assets/images/me-320.webp" width="92" height="92" alt="Ardavan Shamroshan" loading="lazy">
         <div><h2>Ardavan Shamroshan<span>.</span></h2>
           <p>I build distributed systems with Go and Laravel at HamrahGold. I share tools and runnable examples from my work in backend engineering.</p>
           <div class="links"><a href="https://ardavanshamroshan.ir/">Portfolio ↗</a><a href="https://github.com/ardavanshamroshan">GitHub ↗</a><a href="https://youtube.com/@larapods">Larapods ↗</a><a href="mailto:ardavanshamroshan@yahoo.com">Email ↗</a><a href="mailto:shamroshanardavan@gmail.com">Gmail ↗</a></div>
         </div>
       </section>
-    </main>
-    <footer class="frame">© Ardavan Shamroshan <a href="#top">Back to top ↑</a></footer>
-    <dialog aria-label="Search the directory">
-      <form method="dialog"><input type="search" aria-label="Search courses, packages and guides" placeholder="Search courses, packages and guides" autofocus><button>Close</button></form>
-      <div class="matches"></div>
-    </dialog>
-  </body>
-</html>
+</main>
+<footer class="dl dl-foot dl-wrap"><a target="_self" href="/#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">Portfolio ↗</a><button class="dl-up">Back to top ↑</button></footer>
+</body></html>

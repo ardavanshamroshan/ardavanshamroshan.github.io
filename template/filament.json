@@ -1,0 +1,27 @@
+{
+  "title":"Filament File Explorer",
+  "description":"Browse folders, upload files and attach media to records in Filament v4 and v5 with Spatie Media Library.",
+  "cta":["Install the plugin","guide/#installation"],
+  "quick":[
+    ["Explorer","Browse folders","guide/#explorer",7],
+    ["Form picker","Select media","guide/#form-picker",6],
+    ["Permissions","Control access","guide/#authorization",8],
+    ["Screenshots","Preview the UI","#screenshots",2]
+  ],
+  "sections":[
+    {"id":"start","name":"Getting started","tab":"Setup","items":[
+      ["Installation","Install the package and register the plugin in your panel.","Composer","guide/#installation","composer require ardavan/filament-file-explorer"],
+      ["Configuration","Choose how files and folders work in your application.","Laravel","guide/#configuration"]
+    ]},
+    {"id":"components","name":"Panel components","tab":"Components","items":[
+      ["Explorer","Navigate folders and manage your media library.","Panel","guide/#explorer"],
+      ["Files table","Work with files in a Filament table.","Tables","guide/#files-table"],
+      ["Form picker","Attach existing media from a form.","Forms","guide/#form-picker"]
+    ]},
+    {"id":"reference","name":"Developer reference","tab":"Reference","items":[
+      ["Authorization","Control which files each user can manage.","Access","guide/#authorization"],
+      ["Helpers and usage","Use the plugin in your application code.","PHP","guide/#helpers"],
+      ["Overview","See the complete plugin guide.","Guide","guide/#overview"]
+    ]}
+  ]
+}

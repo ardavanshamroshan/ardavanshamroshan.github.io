@@ -10,7 +10,7 @@
 
 [Browse the four free courses](https://ardavanshamroshan.github.io/#learning). Each one includes a guide or runnable examples.
 
-Start free with [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/), [System Design](https://ardavanshamroshan.github.io/system-design/labs/notification), [SOLID in Python](https://github.com/ardavanshamroshan/designpatterns) or [AI Skills](https://ardavanshamroshan.github.io/ai-skills/).
+Start free with [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/), [System Design](https://ardavanshamroshan.github.io/system-design/labs/notification), [Design Patterns](https://ardavanshamroshan.github.io/designpatterns/) or [AI Skills](https://ardavanshamroshan.github.io/ai-skills/).
 
 ## Choose a starting point
 
@@ -31,7 +31,15 @@ From this checkout, serve the directory with Python 3.
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open [the preview](http://127.0.0.1:8080/) and check the directory links on a narrow screen. Edit [index.html](index.html) to change the directory. Each linked project maintains its own documentation.
+Open [the preview](http://127.0.0.1:8080/) and check the directory links on a narrow screen. Edit [directory.json](template/directory.json) and run `node template/sync.mjs --hub-only` to rebuild the directory with Node 20 or later.
+
+## Shared documentation template
+
+The [renderer](template/library.mjs), [controls](template/controls.mjs) and [stylesheet](library/library.css) define the shared navigation and course layout. The [Vue layout](template/Layout.vue) and [reader styles](template/paths.css) adapt it to VitePress. Each course owns its lesson list and shortcut labels in the home page front matter.
+
+To update the family, check out `system-design`, `ai-skills`, `database-engineering-fundumentals`, `designpatterns` and `filament-file-explorer` next to this repository. Run `node template/sync.mjs`, then `python3 ../filament-file-explorer/docs/_build.py`. Review the changes and build each course before publishing. The sync command writes local copies into these checkouts. It never pushes changes. Each published site serves its own assets.
+
+The Design Patterns landing page links into System Design. The Filament plugin overrides the shared color and font settings in its own stylesheet. The two Python packages use MkDocs Material and share a separate stylesheet in their documentation trees.
 
 ## Deploy
 
