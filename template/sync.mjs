@@ -2,21 +2,26 @@
 import { readFileSync,writeFileSync,mkdirSync,cpSync,copyFileSync } from 'node:fs'
 import { join,dirname,resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { home,header,footer } from './library.mjs'
+import { home,header,footer,project } from './library.mjs'
 const here=dirname(fileURLToPath(import.meta.url))
 const hub=resolve(here,'..')
 const sibling=name=>resolve(hub,'..',name)
 const read=name=>readFileSync(join(here,name),'utf8')
 const data=name=>JSON.parse(read(name+'.json'))
+const icons = key => `<link rel="icon" type="image/png" sizes="32x32" href="library/marks/${key}-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="library/marks/${key}.svg">
+<link rel="apple-touch-icon" href="library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=journal">
+const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=compact">
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=journal';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=compact';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
-const render=(path,meta,repo,body,about='')=>writeFileSync(join(path,'index.html'),`${meta}${head()}
+const render=(path,meta,repo,body,about='')=>writeFileSync(join(path,'index.html'),`${meta}${icons(project(repo))}
+${head()}
+<link rel="stylesheet" href="library/compact.css">
 </head><body id="top"><div class="journal">
 ${header(repo)}
-<main id="VPContent">${clean(home({...body,about,heading:repo?'Design lessons':'Developer resources'}))}</main>
+<main id="VPContent">${clean(home({...body,repo,about,heading:repo?'Design lessons':'Developer resources'}))}</main>
 ${footer()}
 </div></body></html>
 `)
@@ -44,7 +49,7 @@ copy(docs)
 const parts=join(docs,'_library')
 mkdirSync(parts,{recursive:true})
 for(const [name,value] of Object.entries({
-  head:head(),guide:head('../'),header:header(plugin),home:home({...data('filament'),heading:'Plugin guides'}),footer:footer()
+  head:head(),guide:head('../'),header:header(plugin),home:home({...data('filament'),repo:plugin,heading:'Plugin guides'}),footer:footer()
 }))writeFileSync(join(parts,name+'.txt'),clean(value)+'\n')
 import {packageHome} from './package.mjs'
 for(const name of ['pydd','pydump']){
@@ -52,7 +57,7 @@ for(const name of ['pydd','pydump']){
   copy(root)
   for(const lang of ['en','fa']){
     const fa=lang==='fa'
-    const content=header(name,fa?'../':'fa/',fa)+home(packageHome(name,fa))+footer(fa)
+    const content=header(name,fa?'../':'fa/',fa)+home({...packageHome(name,fa),repo:name})+footer(fa)
     writeFileSync(join(root,'overrides/partials/journal-'+lang+'.html'),clean(content)+'\n')
   }
 }

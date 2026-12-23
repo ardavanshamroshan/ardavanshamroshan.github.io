@@ -35,6 +35,10 @@ Open [the preview](http://127.0.0.1:8080/) and check the directory links on a na
 
 ## Shared documentation template
 
+Edit [compact.css](library/compact.css) for shared sizing, colors, buttons and mobile layout. The [illustration sheet](library/plates.webp) contains one illustration per project in a three-column grid. The [project marks](library/marks/) include SVG icons and 32 px and 180 px PNG versions.
+
+The documentation tabs in [Layout.vue](template/Layout.vue) point directly to the database labs, notification lab, design patterns guide and AI getting started guide. Keep these destinations separate from the course indexes. Patterns uses the System Design reader and its own active tab.
+
 The landing pages use the Software Engineering [journal](library/home.css) and [shortcut styles](library/learning-paths.css). The lessons use the [reader theme](library/reader-theme.css). The local [typefaces](library/reference-type.css) keep the title, reading text and monospace labels consistent. The [adapter](library/library.css) isolates this styling from framework defaults. Keep the same typography and responsive breakpoints when editing the templates.
 
 The [renderer](template/library.mjs), [controls](template/controls.mjs) and [stylesheet](library/library.css) define the shared navigation and course layout. The [Vue layout](template/Layout.vue) and [reader styles](template/paths.css) adapt it to VitePress. Each course owns its lesson list and shortcut labels in the home page front matter.
