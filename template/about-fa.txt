@@ -1,0 +1,9 @@
+<section class="author" id="about">
+        <span class="author-portrait">
+          <img src="/assets/images/me-640.webp" width="640" height="400" alt="Ardavan Shamroshan" loading="lazy">
+        </span>
+        <div><h2><bdi>Ardavan Shamroshan<span>.</span></bdi></h2>
+          <p>در همراه‌گلد با Go و Laravel سیستم‌های توزیع‌شده می‌سازم. اینجا ابزارها و مثال‌های قابل اجرا از تجربه‌ام در توسعهٔ بک‌اند را به اشتراک می‌گذارم.</p>
+          <div class="links"><a href="https://ardavanshamroshan.ir/">نمونه‌کارها ↖</a><a href="https://github.com/ardavanshamroshan">GitHub ↖</a><a href="https://youtube.com/@larapods">Larapods ↖</a><a href="mailto:ardavanshamroshan@yahoo.com">ایمیل ↖</a><a href="mailto:shamroshanardavan@gmail.com">Gmail ↖</a></div>
+        </div>
+      </section>

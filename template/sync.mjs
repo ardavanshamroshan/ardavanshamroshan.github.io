@@ -2,6 +2,7 @@
 import { readFileSync,writeFileSync,mkdirSync,cpSync,copyFileSync } from 'node:fs'
 import { join,dirname,resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { persian } from './persian.mjs'
 import { ancestry, breadcrumb } from './breadcrumbs.mjs'
 import { home,header,footer,project } from './library.mjs'
 const here=dirname(fileURLToPath(import.meta.url))
@@ -9,23 +10,39 @@ const hub=resolve(here,'..')
 const sibling=name=>resolve(hub,'..',name)
 const read=name=>readFileSync(join(here,name),'utf8')
 const data=name=>JSON.parse(read(name+'.json'))
-const icons = key => `<link rel="icon" type="image/png" sizes="32x32" href="library/marks/${key}-32.png">
-<link rel="icon" type="image/svg+xml" sizes="any" href="library/marks/${key}.svg">
-<link rel="apple-touch-icon" href="library/marks/${key}-180.png">`
+const icons = (key,prefix) => `<link rel="icon" type="image/png" sizes="32x32" href="${prefix}library/marks/${key}-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="${prefix}library/marks/${key}.svg">
+<link rel="apple-touch-icon" href="${prefix}library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=portrait">
+const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=language">
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=search';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=language';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
-const render=(path,meta,repo,body,about='')=>writeFileSync(join(path,'index.html'),`${meta}${icons(project(repo))}
-${head()}
-<link rel="stylesheet" href="library/compact.css?v=search">
-</head><body id="top"><div class="journal">
-${header(repo)}
-<main id="VPContent">${clean(home({...body,repo,about,heading:repo?'Design lessons':'Developer resources'}))}</main>
-${footer()}
+function render(path,meta,repo,body,about=''){
+  const base=repo?'/'+repo+'/':'/'
+  const alternates=['en','fa'].map(lang=>`<link rel="alternate" hreflang="${lang}" href="${base}${lang==='fa'?'fa/':''}">`).join('\n')
+  for(const fa of [false,true]){
+    const prefix=fa?'../':''
+    const dir=fa?join(path,'fa'):path
+    const content=fa?persian(body,repo):{...body,heading:repo?'Design lessons':'Developer resources'}
+    const info=fa?`<!doctype html><html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${content.title} — Ardavan Shamroshan</title>
+<meta name="description" content="${content.description}">
+`:meta
+    mkdirSync(dir,{recursive:true})
+    writeFileSync(join(dir,'index.html'),`${info}${icons(project(repo),prefix)}
+${alternates}
+${head(prefix)}
+<link rel="stylesheet" href="${prefix}library/compact.css?v=search">
+</head><body id="top"><div class="journal" dir="${fa?'rtl':'ltr'}">
+${header(repo,fa?base:base+'fa/',fa)}
+<main id="VPContent">${clean(home({...content,repo,about:fa&&about?read('about-fa.txt'):about}))}</main>
+${footer(fa)}
 </div></body></html>
 `)
+  }
+}
 copyFileSync(join(here,'controls.mjs'),join(hub,'library/controls.js'))
 render(hub,read('meta.txt'),'',data('directory'),read('about.txt'))
 if(process.argv.includes('--hub-only'))process.exit(0)
