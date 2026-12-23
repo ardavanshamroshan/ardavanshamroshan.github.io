@@ -13,13 +13,13 @@ const icons = key => `<link rel="icon" type="image/png" sizes="32x32" href="libr
 <link rel="icon" type="image/svg+xml" sizes="any" href="library/marks/${key}.svg">
 <link rel="apple-touch-icon" href="library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=paths">
+const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=actions">
 ${init}
-<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=paths';connect()</script>`
+<script type="module">import {connect} from '${prefix || './'}library/controls.js?v=actions';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
 const render=(path,meta,repo,body,about='')=>writeFileSync(join(path,'index.html'),`${meta}${icons(project(repo))}
 ${head()}
-<link rel="stylesheet" href="library/compact.css?v=paths">
+<link rel="stylesheet" href="library/compact.css?v=actions">
 </head><body id="top"><div class="journal">
 ${header(repo)}
 <main id="VPContent">${clean(home({...body,repo,about,heading:repo?'Design lessons':'Developer resources'}))}</main>
