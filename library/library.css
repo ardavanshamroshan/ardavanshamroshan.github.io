@@ -21,7 +21,14 @@
 .journal .brand img{border-radius:0}
 .journal .open-search{background:none;border:none}
 .journal .author{display:flex;align-items:center;gap:24px;padding:32px var(--pad);border-block-start:1px solid var(--rule)}
-.journal .author img{border-radius:50%}
+.journal .author-portrait{
+  flex:none;width:80px;aspect-ratio:1;border-radius:50%;overflow:hidden
+}
+.journal .author-portrait img{
+  /* Keep the eyes centered in the square crop of the landscape photo. */
+  width:100%;height:100%;object-fit:cover;object-position:53% center;
+  transform:scale(1.6);transform-origin:50% 11%
+}
 .journal .author h2{font-size:22px;font-weight:550;letter-spacing:-.035em}
 .journal .author p{font-size:15px;max-width:70ch;color:var(--muted);margin:8px 0}
 .journal .links{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
@@ -35,6 +42,7 @@ html.dark .journal{--paper:#111110;--ink:#eeeeec;--muted:#b5b3ad;--rule:#30302d;
 .dark .journal :is(.results,.launch,.topics) a:hover{background:#242422}
 .dark .journal .study:hover{background:#c9c8c0}
 @media(max-width:680px){
+  .journal .author-portrait{width:64px}
   .journal .author{align-items:flex-start;flex-direction:column}
   .journal .intro h1{word-break:normal}
 }

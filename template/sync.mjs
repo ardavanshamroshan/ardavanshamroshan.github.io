@@ -13,7 +13,7 @@ const icons = key => `<link rel="icon" type="image/png" sizes="32x32" href="libr
 <link rel="icon" type="image/svg+xml" sizes="any" href="library/marks/${key}.svg">
 <link rel="apple-touch-icon" href="library/marks/${key}-180.png">`
 const init=`<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>`
-const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=actions">
+const head=(prefix='')=>`<link rel="stylesheet" href="${prefix}library/library.css?v=portrait">
 ${init}
 <script type="module">import {connect} from '${prefix || './'}library/controls.js?v=search';connect()</script>`
 const clean=markup=>markup.replace(/[ \t]+$/gm,'')
