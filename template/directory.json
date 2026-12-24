@@ -97,6 +97,12 @@
       "tab": "Guides",
       "items": [
         [
+          "Engineering Playground",
+          "Explore OS Visualized, LabEx, Designed to Scale and Breakscale. Practice Linux, Go, database internals and distributed systems.",
+          "20 interactive labs",
+          "/engineering-playground/"
+        ],
+        [
           "Laravel Quality",
           "Run the Eloquent orders example and review a pull request for repeated queries.",
           "AI skill",

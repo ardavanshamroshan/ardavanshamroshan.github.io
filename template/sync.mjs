@@ -1,3 +1,4 @@
+import { playground } from './playground.mjs'
 import { bundle, controls } from './bundles.mjs'
 // Run from a checkout alongside the course repositories. Nothing is fetched at build time.
 import { readFileSync,writeFileSync,mkdirSync,cpSync,copyFileSync } from 'node:fs'
@@ -48,6 +49,7 @@ const common=['library.css','compact.css','persian.css']
 controls(join(hub,'library'),read('controls.mjs'))
 bundle(join(hub,'library'),common)
 render(hub,read('meta.txt'),'',data('directory'),read('about.txt'))
+playground(hub,icons,head)
 if(process.argv.includes('--hub-only'))process.exit(0)
 const copy=(dest,entries=common)=>{
   const dir=join(dest,'library')

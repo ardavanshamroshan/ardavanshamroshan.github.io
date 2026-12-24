@@ -13,6 +13,7 @@ const library={
     'Filament File Explorer':['Filament File Explorer','با کتابخانهٔ Spatie Media Library فایل‌ها را در فیلامنت مرور، بارگذاری و پیوست کنید.','فیلامنت · انگلیسی'],
     pydd:['pydd','هنگام پردازش درخواست در Django، Flask یا FastAPI، یک شیء پایتون را در مرورگر بررسی کنید.','وب · پایتون'],
     pydump:['pydump','متغیرهای تودرتو را در ترمینال بررسی کنید و اجرای برنامه را متوقف کنید.','ترمینال · پایتون'],
+    'Engineering Playground':['آزمایشگاه مهندسی نرم‌افزار','با شبیه‌سازهای تعاملی و تمرین‌های عملی، سیستم‌عامل، لینوکس، طراحی سیستم، پایگاه داده و زبان Go را یاد بگیرید.','۲۰ تمرین تعاملی'],
     'Laravel Quality':['Laravel Quality','مثال سفارش‌ها را با Eloquent اجرا کنید و هنگام بازبینی تغییرات کد، کوئری‌های تکراری را پیدا کنید.','مهارت هوش مصنوعی'],
     'iSib Store':['iSib Store','مسیر تلاش دوباره برای پرداخت را در یک فروشگاه توزیع‌شده دنبال کنید.','مطالعهٔ موردی'],
     'Laravel for Go':['Laravel for Go','پیشنهاد من برای مدیریت تأخیر در همگام‌سازی نسخه‌های پایگاه داده پس از نوشتن را بخوانید.','مشارکت متن‌باز'],
@@ -33,7 +34,7 @@ const patterns={
     'Five SOLID examples':['پنج مثال از اصول SOLID','مثال‌های پایتون را اجرا و رفتار آن‌ها را مقایسه کنید.','GitHub']
   }
 }
-const local=url=>url.replace(/^\/(system-design|designpatterns|ai-skills|pydd|pydump)\//,'/$1/fa/')
+const local=url=>url.replace(/^\/(engineering-playground|system-design|designpatterns|ai-skills|pydd|pydump)\//,'/$1/fa/')
 export function persian(source,repo) {
   const copy=repo?patterns:library
   return {

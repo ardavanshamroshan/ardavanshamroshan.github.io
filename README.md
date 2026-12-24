@@ -12,6 +12,14 @@
 
 Start free with [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/fundamentals/), [System Design](https://ardavanshamroshan.github.io/system-design/labs/notification), [Design Patterns](https://ardavanshamroshan.github.io/designpatterns/) or [AI Skills](https://ardavanshamroshan.github.io/ai-skills/).
 
+## Engineering Playground
+
+[English](https://ardavanshamroshan.github.io/engineering-playground/) · [فارسی](https://ardavanshamroshan.github.io/engineering-playground/fa/) · [Browser bookmarks](engineering-playground/bookmarks.html)
+
+The first guide in [Engineering guides](https://ardavanshamroshan.github.io/#docs) collects 20 hands-on resources. Start with OS Visualized, LabEx, Designed to Scale and Breakscale. Use the bookmark icon to save a lab, then use Notes to record what happened. Both languages share progress in the same browser. Export a private JSON backup before switching devices. Importing replaces matching entries after confirmation.
+
+To add a resource, edit [the catalog](template/labs.json) and use a stable, unique ID. Keep the exercise and its Persian translation together. Groups and difficulty levels use zero-based indexes in [the renderer](template/playground.mjs). Add a signed-out 16:10 preview to `engineering-playground/previews/<id>.jpg` when available. Run `node template/sync.mjs --hub-only` to refresh both directories, both guide pages and the bookmarks file. Keep personal notes and exported backups outside this repository.
+
 ## Choose a starting point
 
 | Task | Try this |

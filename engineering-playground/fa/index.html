@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایشگاه مهندسی نرم‌افزار · Ardavan Shamroshan</title>
+<meta name="description" content="مسیر یک درخواست را دنبال کنید، بار صف را افزایش دهید یا مشکل یک سرور را پیدا کنید. نتیجهٔ آزمایش را با پیش‌بینی خود مقایسه کنید.">
+<link rel="canonical" href="https://ardavanshamroshan.github.io/engineering-playground/fa/">
+<link rel="alternate" hreflang="en" href="/engineering-playground/">
+<link rel="alternate" hreflang="fa" href="/engineering-playground/fa/">
+<link rel="icon" type="image/png" sizes="32x32" href="/library/marks/library-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/library/marks/library.svg">
+<link rel="apple-touch-icon" href="/library/marks/library-180.png">
+<link rel="stylesheet" href="/library/site.min.css?v=fa2">
+<link rel="preload" href="/library/persian.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem('vitepress-theme-appearance')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+<script type="module">import {connect} from '/library/controls.js?v=fa2';connect()</script>
+<link rel="stylesheet" href="/engineering-playground/labs.css">
+<script type="module" src="/engineering-playground/labs.js"></script>
+</head><body id="top"><div class="journal" dir="rtl">
+<a class="skip" href="#topics" target="_self">پرش به محتوا</a>
+  <header class="mast"><nav class="wrap mast-inner" aria-label="ناوبری اصلی">
+    <a class="brand" href="/fa/" target="_self"><img src="/library/marks/library.svg" width="24" height="24" alt="">کتابخانهٔ توسعه‌دهنده</a>
+    <div class="nav-links"><details class="explore-menu">
+    <summary class="site-link">کاوش<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div class="explore-panel"><div>
+      <p>دوره‌ها <span class="item-count">۴</span></p>
+      <a href="/database-engineering-fundumentals/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/data.svg" alt=""><bdi>مهندسی پایگاه داده</bdi></a><a href="/system-design/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/systems.svg" alt=""><bdi>طراحی سیستم</bdi></a><a href="/designpatterns/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/patterns.svg" alt=""><bdi>الگوهای طراحی</bdi></a><a href="/ai-skills/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/ai.svg" alt=""><bdi>مهارت‌های هوش مصنوعی</bdi></a>
+    </div><div>
+      <p>بسته‌ها <span class="item-count">۳</span></p>
+      <a href="/filament-file-explorer/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/filament.svg" alt=""><bdi>Filament File Explorer</bdi></a><a href="/pydd/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/pydd.svg" alt=""><bdi>pydd</bdi></a><a href="/pydump/fa/" target="_self"><img loading="lazy" decoding="async" width="17" height="17" src="/library/marks/pydump.svg" alt=""><bdi>pydump</bdi></a>
+    </div></div>
+  </details>
+  <a class="site-link" href="/system-design/fa/interview/" target="_self">پرسش‌های مصاحبه</a>
+  <a class="site-link" href="/fa/#about" target="_self">دربارهٔ من</a>
+  </div>
+    <div class="nav-actions">
+      <button class="open-search" type="button" aria-label="جستجو" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="11.25" cy="11.25" r="6.25"/><path d="M15.66 15.66 19 19"/></svg><span class="search-text">جستجو</span><kbd dir="ltr" aria-hidden="true"><span>⌘</span>K</kbd></button>
+      <details class="languages">
+    <summary aria-label="تغییر زبان، فارسی" title="تغییر زبان، فارسی"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>فارسی</span><svg class="caret" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 4 4 4 4-4"/></svg></summary>
+    <div>
+      <a href="/engineering-playground/" target="_self" hreflang="en" data-alternate><bdi lang="en">English</bdi></a>
+      <span aria-current="true"><bdi lang="fa">فارسی</bdi><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 8 3.3 3.3L13 4.7"/></svg></span>
+    </div>
+  </details>
+      <a class="study" href="https://github.com/ardavanshamroshan">GitHub</a>
+    </div>
+  </nav></header>
+<main class="wrap frame labs" id="VPContent">
+<nav class="path-trail" dir="rtl" aria-label="مسیر راهنما"><ol><li><a href="/fa/" target="_self"><bdi>کتابخانهٔ توسعه‌دهنده</bdi></a></li><li><a href="/fa/#docs" target="_self"><bdi>راهنماها</bdi></a></li><li aria-current="page"><bdi>آزمایشگاه مهندسی نرم‌افزار</bdi></li></ol></nav>
+<div class="lab-heading">
+ <div><h1>آزمایشگاه مهندسی نرم‌افزار<span>.</span></h1><p>مسیر یک درخواست را دنبال کنید، بار صف را افزایش دهید یا مشکل یک سرور را پیدا کنید. نتیجهٔ آزمایش را با پیش‌بینی خود مقایسه کنید.</p></div>
+ <div class="lab-progress"><output></output><progress max="20" value="0" aria-label="پیشرفت"></progress></div>
+</div>
+<div class="lab-tools" id="topics">
+ <input dir="auto" type="search" id="lab-query" placeholder="جست‌وجوی تمرین یا موضوع" aria-label="جست‌وجوی تمرین یا موضوع">
+ <nav aria-label="موضوع‌ها"><button data-tab="-1" aria-pressed="true">همه</button><button data-tab="0" aria-pressed="false">از اینجا شروع کنید</button><button data-tab="1" aria-pressed="false">معماری</button><button data-tab="2" aria-pressed="false">لینوکس و سیستم‌عامل</button><button data-tab="3" aria-pressed="false">داده و صف</button><button data-tab="4" aria-pressed="false">گو و سیستم‌های توزیع‌شده</button></nav>
+ <select aria-label="فهرست تمرین‌ها"><option value="all">همهٔ تمرین‌ها</option><option value="saved">برگزیده‌ها</option><option value="todo">ناتمام</option><option value="done">انجام‌شده</option><option value="notes">دارای یادداشت</option></select>
+</div>
+<p class="lab-storage" hidden role="alert">ذخیره‌سازی در مرورگر ممکن نیست. پیش از خروج از پیشرفت خود نسخهٔ پشتیبان بگیرید.</p>
+<div class="lab-empty" hidden>تمرینی پیدا نشد. <button>حذف فیلترها</button></div>
+<section class="lab-section"><h2>از اینجا شروع کنید <small></small></h2>
+<div class="lab-grid"><article id="os-visualized" data-cat="0" data-keywords="Visual course Interrupts وقفه‌ها OS Visualized Start here از اینجا شروع کنید">
+  <a class="lab-shot" href="https://os-visualized.vercel.app/#/interrupts/1" target="_blank" rel="noopener noreferrer" aria-label="OS Visualized">
+  <img width="1280" height="800" loading="eager" src="/engineering-playground/previews/os-visualized.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>مقدماتی · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ OS Visualized" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="os-visualized" href="https://os-visualized.vercel.app/#/interrupts/1" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">OS Visualized</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="os-visualized"><h4>وقفه‌ها</h4><p>مسیر یک وقفه را از دستگاه تا پردازنده دنبال کنید. چه کاری متوقف می‌شود و پردازنده از کجا ادامه می‌دهد؟</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد OS Visualized"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-os-visualized">یادداشت</button>
+
+    </div>
+    <textarea id="note-os-visualized" hidden dir="auto" rows="4" aria-label="یادداشت برای OS Visualized" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="labex" data-cat="0" data-keywords="Linux lab Linux practice تمرین لینوکس LabEx Start here از اینجا شروع کنید">
+  <a class="lab-shot" href="https://labex.io/learn/linux" target="_blank" rel="noopener noreferrer" aria-label="LabEx">
+  <pre dir="ltr" aria-hidden="true">$ sleep 60 &amp;
+[1] 4231
+$ ps -o pid,ppid,state -p $!
+  PID  PPID S
+ 4231  4110 S</pre></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>مقدماتی · رایگان و پولی</span>
+      <button class="lab-star" aria-label="ذخیرهٔ LabEx" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="labex" href="https://labex.io/learn/linux" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">LabEx</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="labex"><h4>تمرین لینوکس</h4><p>در ترمینال یک فرایند را در پس‌زمینه اجرا کنید. با دستور <bdi dir="ltr">ps</bdi> شناسه، فرایند والد و وضعیت آن را پیدا کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد LabEx"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-labex">یادداشت</button>
+
+    </div>
+    <textarea id="note-labex" hidden dir="auto" rows="4" aria-label="یادداشت برای LabEx" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="designed-to-scale" data-cat="0" data-keywords="Visual course Load balancing توزیع بار Designed to Scale Start here از اینجا شروع کنید">
+  <a class="lab-shot" href="https://designed-to-scale.vercel.app/#/load-balancing/1" target="_blank" rel="noopener noreferrer" aria-label="Designed to Scale">
+  <img width="1280" height="800" loading="eager" src="/engineering-playground/previews/designed-to-scale.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>مقدماتی · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Designed to Scale" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="designed-to-scale" href="https://designed-to-scale.vercel.app/#/load-balancing/1" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Designed to Scale</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="designed-to-scale"><h4>توزیع بار</h4><p>درخواست‌ها را گام‌به‌گام دنبال کنید. کدام شاخص زودتر نشان می‌دهد که یک سرور زیر فشار است و سرور دیگری بیکار مانده است؟</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Designed to Scale"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-designed-to-scale">یادداشت</button>
+
+    </div>
+    <textarea id="note-designed-to-scale" hidden dir="auto" rows="4" aria-label="یادداشت برای Designed to Scale" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="breakscale" data-cat="0" data-keywords="Simulator Retry Storm تلاش‌های پیاپی Breakscale Start here از اینجا شروع کنید">
+  <a class="lab-shot" href="https://breakscale.tech/" target="_blank" rel="noopener noreferrer" aria-label="Breakscale">
+  <img width="1280" height="800" loading="eager" src="/engineering-playground/previews/breakscale.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · رایگان</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Breakscale" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="breakscale" href="https://breakscale.tech/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Breakscale</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="breakscale"><h4>تلاش‌های پیاپی</h4><p>در مثال <bdi dir="ltr">Retry Storm</bdi> ترافیک را آن‌قدر زیاد کنید که تعداد پاسخ‌های موفق در ثانیه افت کند. سیاست تلاش مجدد را تغییر دهید و آزمایش را با همان بار تکرار کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Breakscale"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-breakscale">یادداشت</button>
+      <a href="https://github.com/workersio/breakscale" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+    <textarea id="note-breakscale" hidden dir="auto" rows="4" aria-label="یادداشت برای Breakscale" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article></div></section>
+<section class="lab-section"><h2>معماری <small></small></h2>
+<div class="lab-grid"><article id="system-designer" data-cat="1" data-keywords="Challenge Finance and payments پرداخت و تراکنش System Designer Architecture معماری">
+  <a class="lab-shot" href="https://systemdesigner.io/problems/" target="_blank" rel="noopener noreferrer" aria-label="System Designer">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/system-designer.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · رایگان</span>
+      <button class="lab-star" aria-label="ذخیرهٔ System Designer" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="system-designer" href="https://systemdesigner.io/problems/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">System Designer</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="system-designer"><h4>پرداخت و تراکنش</h4><p>تمرین <bdi dir="ltr">Checkout payments</bdi> را انتخاب کنید. اگر درگاه کند باشد و خریدار دو بار دکمهٔ پرداخت را بزند، چطور جلوی برداشت تکراری را می‌گیرید؟</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد System Designer"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-system-designer">یادداشت</button>
+      <a href="https://github.com/adityareddy-dev/system-designer" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+    <textarea id="note-system-designer" hidden dir="auto" rows="4" aria-label="یادداشت برای System Designer" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="goat-engineer" data-cat="1" data-keywords="Simulator Failure replay تکرار یک اختلال GOAT Engineer Architecture معماری">
+  <a class="lab-shot" href="https://goatengineer.com/canvas" target="_blank" rel="noopener noreferrer" aria-label="GOAT Engineer">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/goat-engineer.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · رایگان</span>
+      <button class="lab-star" aria-label="ذخیرهٔ GOAT Engineer" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="goat-engineer" href="https://goatengineer.com/canvas" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">GOAT Engineer</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="goat-engineer"><h4>تکرار یک اختلال</h4><p>هدف را پاسخ به ۹۹ درصد درخواست‌ها در کمتر از ۵۰۰ میلی‌ثانیه بگذارید. یکی از سرویس‌ها را کند کنید، طراحی را تغییر دهید و همان اختلال را تکرار کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد GOAT Engineer"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-goat-engineer">یادداشت</button>
+
+    </div>
+    <textarea id="note-goat-engineer" hidden dir="auto" rows="4" aria-label="یادداشت برای GOAT Engineer" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="bottleneck-studio" data-cat="1" data-keywords="Simulator Queue capacity ظرفیت صف Bottleneck Studio Architecture معماری">
+  <a class="lab-shot" href="https://bottleneckstudio.com/app/" target="_blank" rel="noopener noreferrer" aria-label="Bottleneck Studio">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/bottleneck-studio.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>پیشرفته · شروع رایگان</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Bottleneck Studio" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="bottleneck-studio" href="https://bottleneckstudio.com/app/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Bottleneck Studio</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="bottleneck-studio"><h4>ظرفیت صف</h4><p>در هر ثانیه ۱۰۰ کار به چهار پردازشگر بدهید. هر کار ۵۰ میلی‌ثانیه طول می‌کشد. رشد صف را پیش‌بینی کنید و بعد دو پردازشگر دیگر اضافه کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Bottleneck Studio"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-bottleneck-studio">یادداشت</button>
+
+    </div>
+    <textarea id="note-bottleneck-studio" hidden dir="auto" rows="4" aria-label="یادداشت برای Bottleneck Studio" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="systemlore" data-cat="1" data-keywords="Game First incident اولین اختلال SystemLore Architecture معماری">
+  <a class="lab-shot" href="https://systemlore.com/" target="_blank" rel="noopener noreferrer" aria-label="SystemLore">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/systemlore.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ SystemLore" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="systemlore" href="https://systemlore.com/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">SystemLore</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="systemlore"><h4>اولین اختلال</h4><p>با افزایش ناگهانی ترافیک، سرویس را در دسترس نگه دارید. بار دوم بخش دیگری را ارتقا دهید و هزینه و مدت دسترس‌پذیری را مقایسه کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد SystemLore"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-systemlore">یادداشت</button>
+
+    </div>
+    <textarea id="note-systemlore" hidden dir="auto" rows="4" aria-label="یادداشت برای SystemLore" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article></div></section>
+<section class="lab-section"><h2>لینوکس و سیستم‌عامل <small></small></h2>
+<div class="lab-grid"><article id="os-lab" data-cat="2" data-keywords="Simulator CPU scheduling زمان‌بندی پردازنده OS Lab Linux &amp; OS لینوکس و سیستم‌عامل">
+  <a class="lab-shot" href="https://oslab.xikai.me/" target="_blank" rel="noopener noreferrer" aria-label="OS Lab">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/os-lab.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>مقدماتی · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ OS Lab" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="os-lab" href="https://oslab.xikai.me/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">OS Lab</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="os-lab"><h4>زمان‌بندی پردازنده</h4><p>چند کار کوتاه و بلند را با دو روش نوبت‌گردشی و کوتاه‌ترین کار اول اجرا کنید. زمان انتظار کارهای کوتاه را مقایسه کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد OS Lab"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-os-lab">یادداشت</button>
+
+    </div>
+    <textarea id="note-os-lab" hidden dir="auto" rows="4" aria-label="یادداشت برای OS Lab" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="paracache" data-cat="2" data-keywords="Simulator Virtual memory حافظهٔ مجازی ParaCache Linux &amp; OS لینوکس و سیستم‌عامل">
+  <a class="lab-shot" href="https://personal.ntu.edu.sg/smitha/ParaCache/Paracache/vm.html" target="_blank" rel="noopener noreferrer" aria-label="ParaCache">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/paracache.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ ParaCache" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="paracache" href="https://personal.ntu.edu.sg/smitha/ParaCache/Paracache/vm.html" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">ParaCache</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="paracache"><h4>حافظهٔ مجازی</h4><p>یک دنباله از نشانی‌ها را با اندازه‌های مختلف بافر ترجمهٔ آدرس (<bdi dir="ltr">TLB</bdi>) امتحان کنید. نرخ موفقیت را بسنجید و علت اولین جست‌وجوی ناموفق را توضیح دهید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد ParaCache"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-paracache">یادداشت</button>
+
+    </div>
+    <textarea id="note-paracache" hidden dir="auto" rows="4" aria-label="یادداشت برای ParaCache" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="iximiuz" data-cat="2" data-keywords="Linux lab Docker networking شبکهٔ داکر iximiuz Labs Linux &amp; OS لینوکس و سیستم‌عامل">
+  <a class="lab-shot" href="https://labs.iximiuz.com/challenges/reproduce-docker-bridge-network" target="_blank" rel="noopener noreferrer" aria-label="iximiuz Labs">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/iximiuz.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>پیشرفته · نیاز به حساب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ iximiuz Labs" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="iximiuz" href="https://labs.iximiuz.com/challenges/reproduce-docker-bridge-network" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">iximiuz Labs</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="iximiuz"><h4>شبکهٔ داکر</h4><p>با ابزارهای شبکهٔ لینوکس یک پل شبکه مانند پل داکر بسازید. ارتباط میان دو فضای نام مستقل شبکه را بررسی کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد iximiuz Labs"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-iximiuz">یادداشت</button>
+
+    </div>
+    <textarea id="note-iximiuz" hidden dir="auto" rows="4" aria-label="یادداشت برای iximiuz Labs" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="sadservers" data-cat="2" data-keywords="Linux lab Manhattan عیب‌یابی پایگاه داده SadServers Linux &amp; OS لینوکس و سیستم‌عامل">
+  <a class="lab-shot" href="https://sadservers.com/scenario/manhattan" target="_blank" rel="noopener noreferrer" aria-label="SadServers">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/sadservers.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · نیاز به ایمیل</span>
+      <button class="lab-star" aria-label="ذخیرهٔ SadServers" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="sadservers" href="https://sadservers.com/scenario/manhattan" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">SadServers</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="sadservers"><h4>عیب‌یابی پایگاه داده</h4><p>در تمرین <bdi dir="ltr">Manhattan</bdi> علت ثبت نشدن ردیف جدید در <bdi dir="ltr">PostgreSQL</bdi> را پیدا کنید. پس از رفع مشکل یک ردیف ثبت کنید و علت اصلی را بنویسید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد SadServers"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-sadservers">یادداشت</button>
+      <a href="https://github.com/sadservers/sadservers" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+    <textarea id="note-sadservers" hidden dir="auto" rows="4" aria-label="یادداشت برای SadServers" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article></div></section>
+<section class="lab-section"><h2>داده و صف <small></small></h2>
+<div class="lab-grid"><article id="boringsql" data-cat="3" data-keywords="Simulator PostgreSQL MVCC نسخه‌های هم‌زمان داده boringSQL Data &amp; queues داده و صف">
+  <a class="lab-shot" href="https://boringsql.com/visualizers/mvcc/" target="_blank" rel="noopener noreferrer" aria-label="boringSQL">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/boringsql.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ boringSQL" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="boringsql" href="https://boringsql.com/visualizers/mvcc/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">boringSQL</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="boringsql"><h4>نسخه‌های هم‌زمان داده</h4><p>دو سطح <bdi dir="ltr">Read Committed</bdi> و <bdi dir="ltr">Repeatable Read</bdi> را مقایسه کنید. نشست دوم قبل و بعد از ثبت نهایی تراکنش کدام نسخهٔ ردیف را می‌بیند؟</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد boringSQL"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-boringsql">یادداشت</button>
+
+    </div>
+    <textarea id="note-boringsql" hidden dir="auto" rows="4" aria-label="یادداشت برای boringSQL" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="postgres" data-cat="3" data-keywords="SQL lab Job locking قفل‌گذاری در صف Postgres Playground Data &amp; queues داده و صف">
+  <a class="lab-shot" href="https://geekychris.github.io/tools/postgres/?example=queue&amp;sim=queue-wait" target="_blank" rel="noopener noreferrer" aria-label="Postgres Playground">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/postgres.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>پیشرفته · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Postgres Playground" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="postgres" href="https://geekychris.github.io/tools/postgres/?example=queue&amp;sim=queue-wait" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Postgres Playground</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="postgres"><h4>قفل‌گذاری در صف</h4><p>انتظار برای آزاد شدن قفل را با <bdi dir="ltr">SKIP LOCKED</bdi> مقایسه کنید. مرورگر نشست‌های هم‌زمان را شبیه‌سازی می‌کند. اجرای واقعی به سرور نیاز دارد.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Postgres Playground"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-postgres">یادداشت</button>
+
+    </div>
+    <textarea id="note-postgres" hidden dir="auto" rows="4" aria-label="یادداشت برای Postgres Playground" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="rabbitmq" data-cat="3" data-keywords="Simulator Work queue صف کار RabbitMQ Simulator Data &amp; queues داده و صف">
+  <a class="lab-shot" href="https://geekychris.github.io/tools/rabbitmq-sim/" target="_blank" rel="noopener noreferrer" aria-label="RabbitMQ Simulator">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/rabbitmq.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ RabbitMQ Simulator" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="rabbitmq" href="https://geekychris.github.io/tools/rabbitmq-sim/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">RabbitMQ Simulator</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="rabbitmq"><h4>صف کار</h4><p>در تمرین <bdi dir="ltr">Work queue</bdi> ببینید اگر پردازشگر پیش از تأیید پیام متوقف شود چه اتفاقی می‌افتد. تأیید دستی و خودکار را از نظر تکرار یا از دست رفتن کار مقایسه کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد RabbitMQ Simulator"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-rabbitmq">یادداشت</button>
+
+    </div>
+    <textarea id="note-rabbitmq" hidden dir="auto" rows="4" aria-label="یادداشت برای RabbitMQ Simulator" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="kafka" data-cat="3" data-keywords="Simulator Consumer lag عقب‌ماندگی مصرف‌کننده Kafka Lab Data &amp; queues داده و صف">
+  <a class="lab-shot" href="https://dotpointt.github.io/kafka-lab/" target="_blank" rel="noopener noreferrer" aria-label="Kafka Lab">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/kafka.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Kafka Lab" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="kafka" href="https://dotpointt.github.io/kafka-lab/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Kafka Lab</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="kafka"><h4>عقب‌ماندگی مصرف‌کننده</h4><p>پیامی را در یک پارتیشن دنبال کنید. بگذارید مصرف‌کننده عقب بماند و هنگام جبران تأخیر، موقعیت آن را در جریان پیام‌ها بررسی کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Kafka Lab"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-kafka">یادداشت</button>
+      <a href="https://github.com/DotPointt/kafka-lab" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+    <textarea id="note-kafka" hidden dir="auto" rows="4" aria-label="یادداشت برای Kafka Lab" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article></div></section>
+<section class="lab-section"><h2>گو و سیستم‌های توزیع‌شده <small></small></h2>
+<div class="lab-grid"><article id="channels" data-cat="4" data-keywords="Visual lesson Channel blocking توقف فرستنده Go Channels Visualized Go &amp; distributed systems گو و سیستم‌های توزیع‌شده">
+  <a class="lab-shot" href="https://www.onurhan.dev/blog/understanding-go-channels" target="_blank" rel="noopener noreferrer" aria-label="Go Channels Visualized">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/channels.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>مقدماتی · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Go Channels Visualized" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="channels" href="https://www.onurhan.dev/blog/understanding-go-channels" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Go Channels Visualized</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="channels"><h4>توقف فرستنده</h4><p>ارسال پیام را در کانال‌های بافردار و بدون بافر مقایسه کنید. پیش از اجرای نمایش حدس بزنید فرستنده چه زمانی می‌تواند ادامه دهد.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Go Channels Visualized"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-channels">یادداشت</button>
+
+    </div>
+    <textarea id="note-channels" hidden dir="auto" rows="4" aria-label="یادداشت برای Go Channels Visualized" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="gist-go" data-cat="4" data-keywords="Coding lesson Data races دسترسی هم‌زمان به داده Gist of Go Go &amp; distributed systems گو و سیستم‌های توزیع‌شده">
+  <a class="lab-shot" href="https://antonz.org/go-concurrency/data-races/" target="_blank" rel="noopener noreferrer" aria-label="Gist of Go">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/gist-go.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>متوسط · رایگان و پولی</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Gist of Go" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="gist-go" href="https://antonz.org/go-concurrency/data-races/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Gist of Go</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="gist-go"><h4>دسترسی هم‌زمان به داده</h4><p>مثال دسترسی چند گوروتین به یک نگاشت مشترک را بخوانید. قفل انحصاری را با حالتی مقایسه کنید که فقط یک گوروتین تغییرات را از کانال می‌گیرد و می‌نویسد.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Gist of Go"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-gist-go">یادداشت</button>
+
+    </div>
+    <textarea id="note-gist-go" hidden dir="auto" rows="4" aria-label="یادداشت برای Gist of Go" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="raft" data-cat="4" data-keywords="Simulator Leader election انتخاب رهبر Raft Go &amp; distributed systems گو و سیستم‌های توزیع‌شده">
+  <a class="lab-shot" href="https://raft.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Raft">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/raft.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>پیشرفته · وب</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Raft" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="raft" href="https://raft.github.io/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Raft</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="raft"><h4>انتخاب رهبر</h4><p>رهبر را در خوشهٔ پنج‌گرهی پیدا کنید. یک گره را متوقف کنید و روند انتخاب را ببینید. پس از بازگشت گره، گزارش‌های ثبت‌شده را مقایسه کنید.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Raft"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-raft">یادداشت</button>
+      <a href="https://github.com/ongardie/raftscope" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </div>
+    <textarea id="note-raft" hidden dir="auto" rows="4" aria-label="یادداشت برای Raft" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article>
+<article id="gossip-glomers" data-cat="4" data-keywords="Local project Fault-tolerant broadcast انتشار مقاوم در برابر خطا Gossip Glomers Go &amp; distributed systems گو و سیستم‌های توزیع‌شده">
+  <a class="lab-shot" href="https://fly.io/dist-sys/" target="_blank" rel="noopener noreferrer" aria-label="Gossip Glomers">
+  <img width="1280" height="800" loading="lazy" src="/engineering-playground/previews/gossip-glomers.jpg" alt=""></a>
+  <div class="lab-copy">
+    <div class="lab-meta"><span>پیشرفته · نصب محلی</span>
+      <button class="lab-star" aria-label="ذخیرهٔ Gossip Glomers" aria-pressed="false" title="افزودن به برگزیده‌ها"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg></button>
+    </div>
+    <h3><a data-doc-link="gossip-glomers" href="https://fly.io/dist-sys/" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Gossip Glomers</bdi> <span aria-hidden="true">↖</span></a></h3>
+    <div data-doc-panel="gossip-glomers"><h4>انتشار مقاوم در برابر خطا</h4><p>با تمرین <bdi dir="ltr">Echo</bdi> در <bdi dir="ltr">Go</bdi> شروع کنید و بخش‌های 3<bdi dir="ltr">a</bdi> تا 3<bdi dir="ltr">c</bdi> را انجام دهید. بررسی کنید که پس از رفع قطعی شبکه، داده‌های پنج گره یکسان شوند.</p></div>
+    <div class="lab-actions">
+      <label><input type="checkbox" aria-label="انجام شد Gossip Glomers"> انجام شد</label>
+      <button class="lab-note" aria-expanded="false" aria-controls="note-gossip-glomers">یادداشت</button>
+
+    </div>
+    <textarea id="note-gossip-glomers" hidden dir="auto" rows="4" aria-label="یادداشت برای Gossip Glomers" placeholder="چه چیزی مشاهده کردید؟"></textarea>
+  </div>
+</article></div></section>
+<section class="lab-project" id="checkout"><h2>پروژهٔ پایانی · جلوگیری از پرداخت تکراری</h2>
+<p>با <bdi dir="ltr">Go</bdi> و <bdi dir="ltr">PostgreSQL</bdi> و <bdi dir="ltr">RabbitMQ</bdi> یک سرویس پرداخت بسازید. درگاه آزمایشی را طوری تنظیم کنید که پس از برداشت موفق، دیر پاسخ دهد. دو درخواست با کلید یکتای یکسان بفرستید. پردازشگر را پس از ثبت نتیجه و پیش از تأیید پیام متوقف کنید. پس از راه‌اندازی دوباره باید فقط یک سفارش و یک برداشت ثبت شده باشد و صف خالی باشد.</p></section>
+<section class="lab-files"><h2>ذخیرهٔ تمرین‌ها</h2>
+<p>یادداشت‌ها، برگزیده‌ها و پیشرفت شما در همین مرورگر ذخیره می‌شوند. پیش از پاک کردن داده‌های سایت یا تغییر دستگاه، نسخهٔ پشتیبان بگیرید و آن را خصوصی نگه دارید.</p>
+<div><button id="backup">دریافت نسخهٔ پشتیبان</button>
+<button id="restore">بازیابی پیشرفت</button><input id="upload" type="file" accept=".json" hidden>
+<a download="Engineering-Playground.html" href="/engineering-playground/bookmarks.html">دریافت نشانک‌ها ↓</a></div>
+<p role="status" id="notice"></p>
+</section>
+</main><footer class="wrap foot"><a target="_self" href="/fa/#about">© Ardavan Shamroshan</a><a href="https://ardavanshamroshan.ir/">نمونه‌کارها ↖</a><button class="switch-theme">تغییر پوسته</button><button class="to-top">بالای صفحه ↑</button></footer></div></body></html>
