@@ -84,7 +84,7 @@ function featured(fa){
     <div class="card-copy"><span class="category">${fa?mixedText(ir,esc):esc(category)}</span><h3>${fa?heading:name}</h3>
     <p>${fa?mixedText(excerpt,esc):esc(text)}</p><span class="read">${fa?'مطالعهٔ درس':'Read lesson'}</span></div></a></article>`).join('')}</div></section>`
 }
-export function home({repo='',title,description,cta,quick,sections,fa=false,about='',heading}) {
+export function home({repo='',title,description,cta,quick,sections,fa=false,about='',heading,parents,archiveTools,rowKey}) {
   const copy=value=>fa?mixedText(String(value),esc):esc(value)
   const all=fa?'همهٔ موضوعات':'All topics'
   const total=sections.reduce((sum,s)=>sum+s.items.length,0)
@@ -93,7 +93,7 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
   const id=project(repo)
   const shared='/'+(repo?repo+'/':'')+'library/'
   return `<div class="wrap frame" data-project="${id}">
-    ${breadcrumb(repo?ancestry(repo,fa):[],repo?title:fa?'خانه':'Home',fa)}
+    ${breadcrumb(parents ?? (repo?ancestry(repo,fa):[]),repo?title:fa?'خانه':'Home',fa)}
     <section class="intro">
       <div class="intro-copy">
         <h1${fa && /^[a-z]/i.test(title)?' dir="ltr"':''}>${copy(title)}<span>.</span></h1>
@@ -117,11 +117,11 @@ export function home({repo='',title,description,cta,quick,sections,fa=false,abou
     <section class="archive" id="topics" aria-labelledby="archive-title">
       <div class="archive-head">
         <h2 aria-live="polite"><span id="archive-title">${esc(heading||(fa?'فهرست درس‌ها':'Course lessons'))}</span> ${badge(total,fa)}</h2>
-        <span>${fa?'به ترتیب مطالعه':'In reading order'} <b aria-hidden="true">↓</b></span>
+        ${archiveTools ?? `<span>${fa?'به ترتیب مطالعه':'In reading order'} <b aria-hidden="true">↓</b></span>`}
       </div>
       ${sections.map(({id,name,tab,items})=>`<section class="topic-group" id="${id}" aria-label="${esc(name||tab)}">
         <p class="section-label"><span class="section-dot" aria-hidden="true"></span>${copy(name||tab)} ${badge(items.length,fa)}</p>
-        <ol class="topics" start="${n+1}">${items.map(([name,text,tag,url,code],i)=>`<li data-group="${id}" data-tone="${repo?project(repo):project(url.split('/')[1])}"><a target="_self" href="${esc(url)}">
+        <ol class="topics" start="${n+1}">${items.map(([name,text,tag,url,code],i)=>`<li data-group="${id}" data-tone="${repo?project(repo):project(url.split('/')[1])}"><a target="_self" href="${esc(url)}"${rowKey?` data-doc-link="${esc(rowKey(url))}" aria-haspopup="dialog"`:''}>
           <span class="sequence">${(++n).toLocaleString(fa?'fa-IR':'en-US',{minimumIntegerDigits:2})}</span><div class="topic-copy"${!i&&id==='learning'?' id="free"':''}><h3>${copy(name)}</h3>
           <p>${copy(text)}</p>${code?`<code>${esc(code)}</code>`:''}</div><span class="group-name">${copy(tag)}</span>
           <span class="row-arrow" aria-hidden="true"></span></a></li>`).join('')}</ol>

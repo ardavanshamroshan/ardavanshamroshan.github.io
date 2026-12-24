@@ -3,12 +3,11 @@ const t = (en, ir) => fa ? ir : en
 const number = n => n.toLocaleString(t('en','fa'))
 const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
-const normalize = s => s.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک')
-  .replace(/[ًٌٍَُِّْٔ]/g,'').replace(/[\s\u200c]+/g,' ').trim()
-const query = $('#lab-query'), list = $('.lab-tools select')
-const tabs = all('[data-tab]'), cards = all('.lab-grid article')
+const list = $('.lab-view select')
+const cards = all('dialog.lab')
+const rows = new Map(all('.topics a[data-doc-link]').map(a=>[a.dataset.docLink,a]))
+const destinations = new Map(cards.map(c=>[rows.get(c.id).href,c]))
 const key = 'engineering-playground:v1'
-let group = '-1'
 const state = Object.create(null)
 
 function read(data) {
@@ -34,59 +33,81 @@ try {
   if (raw) Object.assign(state,read(JSON.parse(raw)))
 } catch { $('.lab-storage').hidden=false }
 
-const index = new Map()
+// Topic navigation, breadcrumbs and search are owned by the shared directory.
 function render() {
-  const words = normalize(query.value).split(' ')
-  let done = 0
+  let total = 0, completed = 0
   for (const card of cards) {
     const r = state[card.id]
+    const row = rows.get(card.id)
     const match = {all:true, saved:r.saved, done:r.done, todo:!r.done, notes:!!r.note.trim()}
-    card.hidden = (group !== '-1' && card.dataset.cat !== group)
-      || !match[list.value] || !words.every(w=>index.get(card).includes(w))
-    card.querySelector('.lab-star').setAttribute('aria-pressed',String(r.saved))
+    row.closest('li').hidden = !match[list.value]
+    if (match[list.value]) total++
+    if (r.done) completed++
+    const mark = [r.done && t('Done','انجام شد'), r.saved && t('Saved','ذخیره شد')].filter(Boolean).join(' · ')
+    row.classList.toggle('has-progress',!!mark)
+    row.querySelector('h3').dataset.progress = mark
+    const star = card.querySelector('.lab-star')
+    star.setAttribute('aria-pressed',String(r.saved))
+    star.textContent = r.saved ? t('Saved','ذخیره شد') : t('Save','ذخیره')
     card.querySelector('input').checked = r.done
-    card.querySelector('.lab-note').classList.toggle('filled',!!r.note.trim())
-    if (r.done) done++
   }
-  tabs.forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.tab)))
-  for (const section of all('.lab-section')) {
-    const count = section.querySelectorAll('article:not([hidden])').length
-    section.hidden = !count
-    section.querySelector('small').textContent = number(count)
+  const active = $('.filters [aria-pressed=true]').dataset.filter
+  let shown = total
+  for (const section of all('.topic-group')) {
+    const count = section.querySelectorAll('li:not([hidden])').length
+    section.hidden = !count || (active !== 'all' && active !== section.id)
+    if (active === section.id) shown = count
+    section.querySelector('.item-count').textContent = number(count)
+    $('.filters [data-filter="'+section.id+'"] .item-count').textContent = number(count)
   }
-  $('.lab-empty').hidden = cards.some(c=>!c.hidden)
-  $('progress').value = done
-  $('output').textContent = t(done+' of '+cards.length+' completed',number(done)+' تمرین از '+number(cards.length)+' تمرین انجام شده است')
+  $('.filters [data-filter=all] .item-count').textContent = number(total)
+  $('.archive-head .item-count').textContent = number(shown)
+  $('.lab-empty').hidden = shown > 0
+  $('output').textContent = t(completed+' / '+cards.length+' done',number(completed)+' از '+number(cards.length))
 }
 function reset() {
-  group='-1'
-  query.value=''
   list.value='all'
+  $('.filters [data-filter=all]').click()
   render()
+}
+function openLab(card) {
+  if (!card || card.open) return
+  card.showModal()
+  card.scrollTop=0
 }
 for (const card of cards) {
   const id = card.id
   state[id] ||= {saved:false,done:false,note:''}
-  index.set(card,normalize(card.dataset.keywords+' '+card.querySelector('[data-doc-panel]').textContent))
-  const star = card.querySelector('.lab-star'), note = card.querySelector('.lab-note')
-  const box = card.querySelector('textarea')
-  box.value = state[id].note
-  star.onclick = ()=>{state[id].saved=!state[id].saved; save(); render()}
-  card.querySelector('input').onchange = e=>{state[id].done=e.target.checked; save(); render()}
-  note.onclick = ()=>{
-    box.hidden=!box.hidden
-    note.setAttribute('aria-expanded',String(!box.hidden))
-    if (!box.hidden) box.focus()
+  const box=card.querySelector('textarea')
+  box.value=state[id].note
+  card.querySelector('.lab-close').onclick=()=>card.close()
+  card.onclick=e=>{
+    if (e.target!==card) return
+    const rect=card.getBoundingClientRect()
+    if (e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) card.close()
   }
-  box.oninput = ()=>{
-    state[id].note=box.value
-    note.classList.toggle('filled',!!box.value.trim())
-    save()
-  }
-  box.onchange = render
+  card.querySelector('.lab-star').onclick=()=>{state[id].saved=!state[id].saved; save(); render()}
+  card.querySelector('input').onchange=e=>{state[id].done=e.target.checked; save(); render()}
+  box.oninput=()=>{state[id].note=box.value; save()}
+  box.onchange=render
 }
-tabs.forEach(b=>b.onclick=()=>{group=b.dataset.tab; render()})
-query.oninput=list.onchange=render
+// Ordinary links remain usable in new tabs and when JavaScript is disabled.
+document.addEventListener('click',e=>{
+  if(e.target.closest('.filters button')) queueMicrotask(render)
+  const anchor=e.target.closest('.topics a,.results a')
+  if(!anchor || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button!==0) return
+  const card=destinations.get(anchor.href)
+  if(card){
+    e.preventDefault()
+    openLab(card)
+  }
+})
+function followLink(){
+  render()
+  openLab(cards.find(card=>'#'+card.id===location.hash))
+}
+window.addEventListener('hashchange',followLink)
+list.onchange=render
 $('.lab-empty button').onclick=reset
 $('#backup').onclick=()=>{
   const a=document.createElement('a')
@@ -112,7 +133,7 @@ $('#upload').onchange=async e=>{
     $('#notice').textContent=t('Choose a valid Engineering Playground backup.','فایل پشتیبان معتبر آزمایشگاه را انتخاب کنید.')
   }
 }
-render()
+followLink()
 
 // Tabs in either language share the same catalog and browser storage.
 window.addEventListener('storage',event=>{

@@ -10,7 +10,9 @@
     "faLesson": "وقفه‌ها",
     "faTask": "مسیر یک وقفه را از دستگاه تا پردازنده دنبال کنید. چه کاری متوقف می‌شود و پردازنده از کجا ادامه می‌دهد؟",
     "level": 0,
-    "access": "open"
+    "access": "open",
+    "summary": "Follow a device interrupt from the hardware to the CPU and back.",
+    "faSummary": "مسیر یک وقفه را از دستگاه تا پردازنده و بازگشت به برنامه دنبال کنید."
   },
   {
     "id": "labex",
@@ -23,7 +25,9 @@
     "faLesson": "تمرین لینوکس",
     "faTask": "در ترمینال یک فرایند را در پس‌زمینه اجرا کنید. با دستور ps شناسه، فرایند والد و وضعیت آن را پیدا کنید.",
     "level": 0,
-    "access": "mixed"
+    "access": "mixed",
+    "summary": "Start a Linux background job and find its parent process in the terminal.",
+    "faSummary": "یک فرایند را در پس‌زمینهٔ لینوکس اجرا و فرایند والد آن را در ترمینال پیدا کنید."
   },
   {
     "id": "designed-to-scale",
@@ -36,7 +40,9 @@
     "faLesson": "توزیع بار",
     "faTask": "درخواست‌ها را گام‌به‌گام دنبال کنید. کدام شاخص زودتر نشان می‌دهد که یک سرور زیر فشار است و سرور دیگری بیکار مانده است؟",
     "level": 0,
-    "access": "open"
+    "access": "open",
+    "summary": "See why one server is overloaded while the others sit idle.",
+    "faSummary": "بررسی کنید چرا یک سرور زیر فشار است و سرورهای دیگر بیکارند."
   },
   {
     "id": "breakscale",
@@ -50,7 +56,9 @@
     "faTask": "در مثال Retry Storm ترافیک را آن‌قدر زیاد کنید که تعداد پاسخ‌های موفق در ثانیه افت کند. سیاست تلاش مجدد را تغییر دهید و آزمایش را با همان بار تکرار کنید.",
     "level": 1,
     "access": "free",
-    "repo": "https://github.com/workersio/breakscale"
+    "repo": "https://github.com/workersio/breakscale",
+    "summary": "Watch retries overwhelm a service, then change the policy and run the same traffic again.",
+    "faSummary": "ببینید تلاش‌های مجدد چطور سرویس را از کار می‌اندازند. سپس سیاست تلاش مجدد را تغییر دهید."
   },
   {
     "id": "system-designer",
@@ -64,7 +72,9 @@
     "faTask": "تمرین Checkout payments را انتخاب کنید. اگر درگاه کند باشد و خریدار دو بار دکمهٔ پرداخت را بزند، چطور جلوی برداشت تکراری را می‌گیرید؟",
     "level": 1,
     "access": "free",
-    "repo": "https://github.com/adityareddy-dev/system-designer"
+    "repo": "https://github.com/adityareddy-dev/system-designer",
+    "summary": "Design a checkout that charges a customer only once, even if they tap Pay twice.",
+    "faSummary": "پرداخت را طوری طراحی کنید که با دو بار فشردن دکمه، فقط یک بار از حساب خریدار پول کم شود."
   },
   {
     "id": "goat-engineer",
@@ -77,7 +87,9 @@
     "faLesson": "تکرار یک اختلال",
     "faTask": "هدف را پاسخ به ۹۹ درصد درخواست‌ها در کمتر از ۵۰۰ میلی‌ثانیه بگذارید. یکی از سرویس‌ها را کند کنید، طراحی را تغییر دهید و همان اختلال را تکرار کنید.",
     "level": 1,
-    "access": "free"
+    "access": "free",
+    "summary": "Replay a slowdown and compare response times before and after a design change.",
+    "faSummary": "کندی سرویس را بازسازی کنید و زمان پاسخ را پیش و پس از تغییر معماری بسنجید."
   },
   {
     "id": "bottleneck-studio",
@@ -90,7 +102,9 @@
     "faLesson": "ظرفیت صف",
     "faTask": "در هر ثانیه ۱۰۰ کار به چهار پردازشگر بدهید. هر کار ۵۰ میلی‌ثانیه طول می‌کشد. رشد صف را پیش‌بینی کنید و بعد دو پردازشگر دیگر اضافه کنید.",
     "level": 2,
-    "access": "start"
+    "access": "start",
+    "summary": "Predict how fast a queue grows when four workers receive 100 jobs a second.",
+    "faSummary": "رشد صف را با چهار پردازشگر و ۱۰۰ کار ورودی در ثانیه پیش‌بینی کنید."
   },
   {
     "id": "systemlore",
@@ -103,7 +117,9 @@
     "faLesson": "اولین اختلال",
     "faTask": "با افزایش ناگهانی ترافیک، سرویس را در دسترس نگه دارید. بار دوم بخش دیگری را ارتقا دهید و هزینه و مدت دسترس‌پذیری را مقایسه کنید.",
     "level": 1,
-    "access": "open"
+    "access": "open",
+    "summary": "Keep a service running through a traffic spike without overspending.",
+    "faSummary": "هنگام افزایش ناگهانی ترافیک، با بودجهٔ محدود سرویس را در دسترس نگه دارید."
   },
   {
     "id": "os-lab",
@@ -116,7 +132,9 @@
     "faLesson": "زمان‌بندی پردازنده",
     "faTask": "چند کار کوتاه و بلند را با دو روش نوبت‌گردشی و کوتاه‌ترین کار اول اجرا کنید. زمان انتظار کارهای کوتاه را مقایسه کنید.",
     "level": 0,
-    "access": "open"
+    "access": "open",
+    "summary": "Compare how long short jobs wait under two CPU scheduling policies.",
+    "faSummary": "زمان انتظار کارهای کوتاه را در دو روش زمان‌بندی پردازنده مقایسه کنید."
   },
   {
     "id": "paracache",
@@ -129,7 +147,9 @@
     "faLesson": "حافظهٔ مجازی",
     "faTask": "یک دنباله از نشانی‌ها را با اندازه‌های مختلف بافر ترجمهٔ آدرس (TLB) امتحان کنید. نرخ موفقیت را بسنجید و علت اولین جست‌وجوی ناموفق را توضیح دهید.",
     "level": 1,
-    "access": "open"
+    "access": "open",
+    "summary": "Trace a virtual address and see when the CPU can reuse a previous translation.",
+    "faSummary": "تبدیل نشانی مجازی به فیزیکی را دنبال کنید و ببینید چه زمانی پردازنده از نتیجهٔ قبلی استفاده می‌کند."
   },
   {
     "id": "iximiuz",
@@ -142,7 +162,9 @@
     "faLesson": "شبکهٔ داکر",
     "faTask": "با ابزارهای شبکهٔ لینوکس یک پل شبکه مانند پل داکر بسازید. ارتباط میان دو فضای نام مستقل شبکه را بررسی کنید.",
     "level": 2,
-    "access": "account"
+    "access": "account",
+    "summary": "Recreate a Docker bridge using Linux network namespaces.",
+    "faSummary": "با فضای نام شبکه در لینوکس، پل شبکهٔ داکر را بازسازی کنید."
   },
   {
     "id": "sadservers",
@@ -156,7 +178,9 @@
     "faTask": "در تمرین Manhattan علت ثبت نشدن ردیف جدید در PostgreSQL را پیدا کنید. پس از رفع مشکل یک ردیف ثبت کنید و علت اصلی را بنویسید.",
     "level": 1,
     "access": "email",
-    "repo": "https://github.com/sadservers/sadservers"
+    "repo": "https://github.com/sadservers/sadservers",
+    "summary": "Diagnose a PostgreSQL server that no longer accepts new rows.",
+    "faSummary": "علت ثبت نشدن ردیف‌های جدید در PostgreSQL را پیدا کنید."
   },
   {
     "id": "boringsql",
@@ -169,7 +193,9 @@
     "faLesson": "نسخه‌های هم‌زمان داده",
     "faTask": "دو سطح Read Committed و Repeatable Read را مقایسه کنید. نشست دوم قبل و بعد از ثبت نهایی تراکنش کدام نسخهٔ ردیف را می‌بیند؟",
     "level": 1,
-    "access": "open"
+    "access": "open",
+    "summary": "See how transaction isolation changes which rows two sessions can read.",
+    "faSummary": "ببینید سطح جداسازی تراکنش‌ها چه اثری بر ردیف‌های قابل‌مشاهده در دو نشست دارد."
   },
   {
     "id": "postgres",
@@ -182,7 +208,9 @@
     "faLesson": "قفل‌گذاری در صف",
     "faTask": "انتظار برای آزاد شدن قفل را با SKIP LOCKED مقایسه کنید. مرورگر نشست‌های هم‌زمان را شبیه‌سازی می‌کند. اجرای واقعی به سرور نیاز دارد.",
     "level": 2,
-    "access": "open"
+    "access": "open",
+    "summary": "Compare two ways to claim jobs when another worker holds a row lock.",
+    "faSummary": "وقتی پردازشگر دیگری یک ردیف را قفل کرده است، دو روش دریافت کار از صف را مقایسه کنید."
   },
   {
     "id": "rabbitmq",
@@ -195,7 +223,9 @@
     "faLesson": "صف کار",
     "faTask": "در تمرین Work queue ببینید اگر پردازشگر پیش از تأیید پیام متوقف شود چه اتفاقی می‌افتد. تأیید دستی و خودکار را از نظر تکرار یا از دست رفتن کار مقایسه کنید.",
     "level": 1,
-    "access": "open"
+    "access": "open",
+    "summary": "Stop a worker before it acknowledges a message and follow the redelivery.",
+    "faSummary": "پردازشگر را پیش از تأیید پیام متوقف و تحویل دوبارهٔ پیام را بررسی کنید."
   },
   {
     "id": "kafka",
@@ -209,7 +239,9 @@
     "faTask": "پیامی را در یک پارتیشن دنبال کنید. بگذارید مصرف‌کننده عقب بماند و هنگام جبران تأخیر، موقعیت آن را در جریان پیام‌ها بررسی کنید.",
     "level": 1,
     "access": "open",
-    "repo": "https://github.com/DotPointt/kafka-lab"
+    "repo": "https://github.com/DotPointt/kafka-lab",
+    "summary": "Track offsets as a consumer falls behind and catches up.",
+    "faSummary": "وقتی مصرف‌کننده عقب می‌ماند و تأخیر را جبران می‌کند، موقعیت آن را در پارتیشن دنبال کنید."
   },
   {
     "id": "channels",
@@ -222,7 +254,9 @@
     "faLesson": "توقف فرستنده",
     "faTask": "ارسال پیام را در کانال‌های بافردار و بدون بافر مقایسه کنید. پیش از اجرای نمایش حدس بزنید فرستنده چه زمانی می‌تواند ادامه دهد.",
     "level": 0,
-    "access": "open"
+    "access": "open",
+    "summary": "Predict when a sender blocks on buffered and unbuffered channels.",
+    "faSummary": "در کانال‌های بافردار و بدون بافر پیش‌بینی کنید فرستنده چه زمانی منتظر می‌ماند."
   },
   {
     "id": "gist-go",
@@ -235,7 +269,9 @@
     "faLesson": "دسترسی هم‌زمان به داده",
     "faTask": "مثال دسترسی چند گوروتین به یک نگاشت مشترک را بخوانید. قفل انحصاری را با حالتی مقایسه کنید که فقط یک گوروتین تغییرات را از کانال می‌گیرد و می‌نویسد.",
     "level": 1,
-    "access": "mixed"
+    "access": "mixed",
+    "summary": "Protect a shared map with a mutex or send updates to a single writer.",
+    "faSummary": "برای تغییر یک نگاشت مشترک، قفل انحصاری را با روش تک‌نویسنده مقایسه کنید."
   },
   {
     "id": "raft",
@@ -249,7 +285,9 @@
     "faTask": "رهبر را در خوشهٔ پنج‌گرهی پیدا کنید. یک گره را متوقف کنید و روند انتخاب را ببینید. پس از بازگشت گره، گزارش‌های ثبت‌شده را مقایسه کنید.",
     "level": 2,
     "access": "open",
-    "repo": "https://github.com/ongardie/raftscope"
+    "repo": "https://github.com/ongardie/raftscope",
+    "summary": "Watch five nodes elect a leader and compare their replicated logs.",
+    "faSummary": "انتخاب رهبر را در یک خوشهٔ پنج‌گرهی ببینید و گزارش‌های ثبت‌شده را مقایسه کنید."
   },
   {
     "id": "gossip-glomers",
@@ -262,6 +300,8 @@
     "faLesson": "انتشار مقاوم در برابر خطا",
     "faTask": "با تمرین Echo در Go شروع کنید و بخش‌های 3a تا 3c را انجام دهید. بررسی کنید که پس از رفع قطعی شبکه، داده‌های پنج گره یکسان شوند.",
     "level": 2,
-    "access": "local"
+    "access": "local",
+    "summary": "Implement broadcast in Go and test recovery after a network partition.",
+    "faSummary": "انتشار پیام را با Go پیاده‌سازی کنید و بازیابی پس از قطع ارتباط گره‌ها را بیازمایید."
   }
 ]

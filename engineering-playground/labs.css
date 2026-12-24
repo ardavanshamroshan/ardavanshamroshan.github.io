@@ -1,57 +1,36 @@
-.labs [hidden]{display:none!important}
-.labs{--sp:clamp(16px,2.1vw,28px)}
-.labs button,.labs select,.labs label,.labs input[type=checkbox]{cursor:pointer}
-.labs :is(a,button,select,input,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lab-heading,.lab-tools,.lab-meta,.lab-actions,.lab-files div,.lab-tools nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.lab-heading,.lab-meta,.lab-tools{justify-content:space-between}
-.lab-heading{padding:26px var(--sp) 28px}
-.lab-heading h1{font-size:clamp(31px,3.55vw,48px);font-weight:550;line-height:1.15;letter-spacing:-.052em}
-.lab-heading h1 span,.labs h3 span,.lab-grid h4,.labs a:hover,.labs .filled,.lab-empty button,.labs .lab-star[aria-pressed=true]{color:var(--accent)}
-.lab-heading p,.lab-project p,.lab-files p{max-width:65ch;color:var(--muted);font-size:16px;line-height:1.55;margin-top:10px}
-.lab-progress{min-width:170px;font-size:14px;font-weight:500;display:grid;gap:9px}
-.labs progress{width:100%;height:6px;border:none;appearance:none;background:var(--hairline);accent-color:var(--accent)}
-.labs progress::-webkit-progress-bar{background:var(--hairline)}
-.labs progress::-webkit-progress-value{background:var(--accent)}
-.lab-tools,.lab-files,.lab-project,.lab-storage,.lab-empty{border-block-start:1px solid var(--rule);padding:16px var(--sp)}
-.lab-tools{background:var(--wash);gap:10px}
-.lab-tools nav{gap:4px}
-.labs .lab-tools :is(button,input,select),.lab-files :is(a,button){border:1px solid var(--control-line);background:var(--paper);min-height:40px;padding:8px 11px;font:inherit;color:inherit;border-radius:7px;box-sizing:border-box}
-.labs .lab-tools button{border-color:transparent;background:transparent}
-.labs .lab-tools button[aria-pressed=true]{background:var(--action);color:var(--on-action)}
-.labs :is(.lab-tools button,.lab-files button,.lab-files a):hover{border-color:var(--ink)}
-.labs #lab-query{width:210px;max-width:100%;text-align:match-parent}
-.labs #lab-query:placeholder-shown:lang(fa){direction:rtl;text-align:right}
-.lab-section h2,.lab-project h2,.lab-files h2{font-size:23px;letter-spacing:-.03em;font-weight:550}
-.lab-section h2{display:flex;align-items:center;gap:10px;padding:23px var(--sp) 15px;border-top:1px solid var(--rule)}
-.lab-section small{font-size:14px;letter-spacing:0;font-weight:400;color:var(--muted)}
-.lab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 var(--sp) 28px}
-.lab-grid article{border:1px solid var(--rule);border-radius:11px;display:flex;flex-direction:column;min-width:0}
-.lab-shot{display:block;aspect-ratio:1.6;overflow:hidden;border-radius:10px 10px 0 0;background:#172522;border-bottom:1px solid var(--rule);position:relative}
-.lab-shot img{width:100%;height:100%;object-fit:cover}
-.lab-shot pre{position:absolute;inset:0;display:grid;align-content:center;color:#c7efcb;font:12px/1.65 'IBM Plex Mono',monospace;text-align:left;margin:0;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.lab-copy{display:flex;flex-direction:column;padding:4px 15px 0;flex:1}
-.lab-meta{color:var(--muted);font-size:12px;gap:2px;flex-wrap:nowrap}
-.labs .lab-star{display:grid;place-items:center;min-width:44px;height:44px;margin-inline-end:-12px}
-.lab-star[aria-pressed=true] svg{fill:currentColor}
-.lab-grid h3{font-size:20px;letter-spacing:-.035em;font-weight:550;line-height:1.25;overflow-wrap:anywhere}
-.lab-grid h3 span{font-size:16px}
-.lab-grid h4{font-size:14px;margin:12px 0 5px;font-weight:500}
-.lab-grid p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:16px}
-.lab-actions{margin-top:auto;border-top:1px solid var(--rule);font-size:13px}
-.lab-actions label,.lab-actions button,.lab-actions a{display:inline-flex;align-items:center;gap:5px;min-height:44px}
-.lab-actions input{appearance:auto;width:15px;height:15px;accent-color:var(--accent)}
-.lab-actions a{margin-inline-start:auto}
-.lab-note.filled::after{content:'•'}
-.labs textarea{box-sizing:border-box;width:100%;color:inherit;background:var(--wash);border:1px solid var(--control-line);padding:8px;font:inherit;resize:vertical;margin-bottom:14px;border-radius:5px}
-.lab-project,.lab-files{padding-block:26px}
-.lab-project{background:var(--wash)}
-.lab-files p,.lab-project p{max-width:85ch}
-.lab-files div{margin-top:16px}
-.labs:lang(fa) :is(.lab-heading h1,h2,h3){line-height:1.6}
-.labs:lang(fa) p{font-size:16px;line-height:1.85}
-.labs:lang(fa) h3 bdi{font-family:'Timeless Sans',sans-serif}
-.labs:lang(fa) :is(.lab-meta,.lab-actions){font-size:13px;line-height:1.8}
-@media(max-width:1110px){.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-tools nav{order:3;flex:1 0 100%}.labs #lab-query{flex:1;min-width:100px}}
-@media(max-width:890px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-progress{width:100%}.lab-tools :is(input,select){font-size:16px!important}}
-@media(max-width:620px){.lab-grid{grid-template-columns:1fr}.lab-heading{padding-block:18px}.lab-tools nav{font-size:13px}.lab-tools button{padding-inline:7px!important}.lab-grid p{font-size:16px}.lab-shot pre{font-size:13px}.lab-actions{font-size:15px}.lab-grid h3{font-size:22px}.lab-tools :is(button,select,input){min-height:44px!important}}
-@media(max-width:400px){.lab-tools :is(input,select){min-width:100%!important}.lab-shot pre{font-size:11px}}
+/* The library owns the landing page. Only the study controls and exercise dialog are local. */
+.journal .lab-view,.journal .lab-actions,.journal .lab-bar{display:flex;align-items:center;gap:14px}
+.journal .lab-view{font-size:13px;color:var(--muted)}
+.lab-view select{font:inherit;color:var(--ink);border:0;border-inline-start:1px solid var(--rule);padding-inline-start:10px;min-height:32px;background:var(--paper);cursor:pointer}
+.journal .lab-end{border-block-start:1px solid var(--rule);padding:22px var(--pad)}
+.lab-end .links{margin-top:12px}
+.lab-end .links button:hover,.lab-empty button,.lab-actions button:hover,.lab-actions a:not(.study):hover{color:var(--accent);text-decoration:underline}
+.lab-empty,.lab-storage{padding:15px var(--pad);border-block-start:1px solid var(--rule)}
+.journal .topics .has-progress h3::after{content:attr(data-progress);margin-inline-start:.75em;color:var(--accent);font-size:12px;font-weight:450}
+html:has(.lab[open]){overflow:hidden}
+dialog.lab{margin:auto;padding:0;width:min(510px,calc(100% - 28px));max-width:none;max-height:90dvh;color:var(--ink);background:var(--paper);border:1px solid var(--control-line);overscroll-behavior:contain}
+dialog.lab::backdrop{background:rgb(0 0 0/.55)}
+.lab .lab-bar{justify-content:space-between;padding-inline:20px 6px;border-bottom:1px solid var(--rule)}
+.lab .lab-bar h2,.lab .lab-body h3{font-size:20px;font-weight:550;letter-spacing:-.025em}
+.lab .lab-close{font-size:24px;width:46px;height:48px;text-align:center}
+.lab .lab-close:hover{color:var(--accent)}
+.lab img{width:100%;height:auto;max-height:33dvh;object-fit:contain;background:var(--wash);border-bottom:1px solid var(--rule)}
+.lab pre{margin:0;background:#142521;color:#d9f6e5;font:14px/1.6 'IBM Plex Mono',monospace;text-align:left;overflow:auto;padding:20px}
+.lab-body{padding:18px 20px}
+.lab-body h3{margin-block:5px}
+.lab-body p{color:var(--muted);font-size:15px;line-height:1.55}
+.lab-body .lab-actions{flex-wrap:wrap;gap:6px 16px;margin-block:12px 16px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.lab-actions label,.lab-actions button,.lab-actions a{display:inline-flex;align-items:center;min-height:40px;gap:6px;cursor:pointer}
+.lab-actions label{margin-inline-start:auto}
+.lab-actions input{appearance:auto;width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.lab-actions button[aria-pressed=true]{color:var(--accent)}
+.lab textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:var(--wash);border:1px solid var(--control-line);resize:vertical;margin-top:6px;padding:8px}
+.lab:lang(fa) :is(p,textarea){font-size:16px;line-height:1.85}
+@media(max-width:620px){
+ .journal .archive-head:has(.lab-view){flex-wrap:wrap;gap:4px 12px}
+ .journal .lab-view{gap:8px;font-size:12px;min-height:40px}
+ .journal .lab-view select{min-height:40px}
+ .lab-body{padding:14px}.lab-body .lab-actions{gap:4px 12px}
+ .lab-actions label{margin-inline-start:0}
+ .lab-actions button,.lab-actions label,.lab-actions a{min-height:44px}
+}
