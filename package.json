@@ -1,0 +1,15 @@
+{
+  "name": "developer-library",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node template/build.mjs",
+    "test": "node --test template/*.test.mjs",
+    "build:all": "node template/sync.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5",
+    "vitepress": "1.6.4",
+    "vue": "^3.5.21"
+  }
+}

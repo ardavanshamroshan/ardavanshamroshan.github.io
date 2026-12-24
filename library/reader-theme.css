@@ -913,3 +913,6 @@ html[dir] .Layout .VPSidebar {background: var(--reader-surface) !important; bord
 .fe-line {font-family:var(--vp-font-family-mono,monospace);font-size:.84em}
 .fe-review {font-size:0.91em;opacity:.88}
 h3[hidden] + .fe-stimulus {display:none!important}
+
+.vp-doc figure {margin:20px 0;border:1px solid var(--reader-rule);background:var(--reader-surface)}
+.vp-doc figcaption {padding:8px 14px;color:var(--reader-muted);font-size:13px}

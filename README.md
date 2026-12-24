@@ -31,38 +31,28 @@ To add a resource, edit [the catalog](template/labs.json) and use a stable, uniq
 | Study a transaction | [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/) and [System Design](https://ardavanshamroshan.github.io/system-design/) |
 | Explore AI workflows | [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://github.com/ardavanshamroshan/model-routing) |
 
-## Local preview
+## Shared documentation kit
 
-From this checkout, serve the directory with Python 3.
+[Layout.vue](template/Layout.vue) defines the article layout. The [index renderer](template/library.mjs) builds the project directories. Update shared typography, spacing, navigation and responsive behavior in [library](library/) and [template](template/). Change project colors in [themes.json](template/themes.json). Each pair contains the light color followed by the dark color.
 
-```bash
-python3 -m http.server 8080 --bind 127.0.0.1
+All readers load the same [compiled stylesheet](library/reader.min.css). The VitePress projects use this repository as a versioned npm dependency. The package builds use [the same renderer](template/build.mjs) with adapters for their content. The Persian and English editions share the layout.
+
+## Manual builds
+
+Use Node 22. For the Python guides, activate a Python environment with the dependencies in `pydd/requirements-docs.txt`. Check out the projects beside this directory.
+
+```sh
+npm ci
+npm test
+npm run build
+npm run build -- pydump
+npm run build:all
 ```
 
-Open [the preview](http://127.0.0.1:8080/) and check the directory links on a narrow screen. Edit [directory.json](template/directory.json) and run `node template/sync.mjs --hub-only` to rebuild the directory with Node 20 or later.
+The commands write under `dist/<repository>/`. The first build generates this directory and its shared stylesheets. A single project name builds that site. The last command builds all eight sites. None of these commands pushes or deploys.
 
-## Shared documentation template
+## Publishing a documentation update
 
-Edit [compact.css](library/compact.css) for shared sizing, colors, buttons and mobile layout. The [illustration sheet](library/plates.webp) contains one illustration per project in a three-column grid. The [project marks](library/marks/) include SVG icons and 32 px and 180 px PNG versions.
+Review the generated files before pushing. For the library, copy the generated home pages, playground and compiled assets into this checkout, keeping the template and CSS sources. For Design Patterns and File Explorer, update `pages/` and `docs/` respectively. The Python guides use their existing `gh-pages` branches.
 
-The documentation tabs in [Layout.vue](template/Layout.vue) point directly to the database labs, notification lab, design patterns guide and AI getting started guide. Keep these destinations separate from the course indexes. Patterns uses the System Design reader and its own active tab.
-
-The landing pages use the Software Engineering [journal](library/home.css) and [shortcut styles](library/learning-paths.css). The lessons use the [reader theme](library/reader-theme.css). The local [typefaces](library/reference-type.css) keep the title, reading text and monospace labels consistent. The [adapter](library/library.css) isolates this styling from framework defaults. Keep the same typography and responsive breakpoints when editing the templates.
-
-The [renderer](template/library.mjs), [controls](template/controls.mjs) and [stylesheet](library/library.css) define the shared navigation and course layout. The [Vue layout](template/Layout.vue) and [reader styles](template/paths.css) adapt it to VitePress. Each course owns its lesson list and shortcut labels in the home page front matter.
-
-To update the family, check out `system-design`, `ai-skills`, `database-engineering-fundumentals`, `designpatterns`, `filament-file-explorer`, `pydd` and `pydump` next to this repository. Run `node template/sync.mjs`, then `python3 ../filament-file-explorer/docs/_build.py`. Review the changes and build each course before publishing. The sync command writes local copies into these checkouts. It never pushes changes. Each published site serves its own assets.
-
-The Design Patterns landing page links into System Design. The Filament plugin overrides the shared color and font settings in its own stylesheet. Both Python packages use the same journal markup and a MkDocs Material reader. Build each with `mkdocs build --strict`. Keep the language-specific home partials generated from [package.mjs](template/package.mjs).
-
-## Deploy
-
-GitHub Pages serves this user site from the root of `main`. After publishing, verify the [live directory](https://ardavanshamroshan.github.io/) and follow the changed links.
-
-## Persian pages
-
-The Persian locale owns the document direction. Keep code, command names and English-only cells left to right. Edit [Persian styles](library/persian.css), the [VitePress text renderer](template/bidi.mjs) and the [MkDocs hooks](template/persian_docs.py) here before syncing the sites. The hooks run during the build so the text is readable before JavaScript starts.
-
-The shared [Persian font](library/persian.woff2) retains the Estedad weight axis and uses the default kashida length. To regenerate it from the original, run `python3 template/persian_font.py` with FontTools and Brotli installed. Run `node template/sync.mjs` after rebuilding the font.
-
-Check a Persian article at 320 px and desktop width. The sidebar and search belong on the right, with the page outline on the left. Check the order of inline commands and version numbers, paste a Persian query, then switch to an English lesson.
+For System Design, AI Skills and Database Engineering, pin the new library commit in the existing `developer-library` dependency, refresh the npm lockfile, then run the project build. The individual projects own their content and navigation lists. Run `npm run build:all` to preview a template change across the library before updating the project pins.

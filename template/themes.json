@@ -1,0 +1,17 @@
+{
+  "library":  { "accent": ["#c73320", "#ff735c"] },
+  "data":     { "accent": ["#087445", "#54d595"] },
+  "systems":  { "accent": ["#7041bc", "#b69aff"] },
+  "patterns": { "accent": ["#b22c69", "#fa8bbb"] },
+  "ai":       { "accent": ["#155ec9", "#73acff"] },
+  "pydd":     { "accent": ["#006b78", "#5ed2e3"] },
+  "pydump":   { "accent": ["#884e00", "#f0d45a"] },
+  "filament": {
+    "accent":  ["#935106", "#ffb751"],
+    "paper":   ["#faf9f5", "#211e1a"],
+    "surface": ["#fffdf9", "#292524"],
+    "ink":     ["#46341c", "#fff1e3"],
+    "muted":   ["#665a4d", "#d0c0ad"],
+    "rule":    ["#e4ddcf", "#494035"]
+  }
+}

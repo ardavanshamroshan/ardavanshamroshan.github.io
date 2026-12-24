@@ -16,14 +16,6 @@ html.dark,html:has(body[data-md-color-scheme=slate]):not(:has(.journal .intro)){
   --action:#eeeeec; --on-action:#111110; --action-hover:#fff; --action-down:#b5b3ad;
   --control-line:#2a2a28; --key:#8d8d86; --secondary-down:#222221;
 }
-:root,[data-tone=library]{--link-color:light-dark(#c73320,#ff735c)}
-:root:has([data-project=data]),[data-tone=data]{--link-color:light-dark(#087445,#54d595)}
-:root:has([data-project=systems]),[data-tone=systems]{--link-color:light-dark(#7041bc,#b69aff)}
-:root:has([data-project=patterns]),[data-tone=patterns]{--link-color:light-dark(#b22c69,#fa8bbb)}
-:root:has([data-project=ai]),[data-tone=ai]{--link-color:light-dark(#155ec9,#73acff)}
-:root:has([data-project=filament]),[data-tone=filament]{--link-color:light-dark(#935106,#ffb751)}
-:root:has([data-project=pydd]),[data-tone=pydd]{--link-color:light-dark(#006b78,#5ed2e3)}
-:root:has([data-project=pydump]),[data-tone=pydump]{--link-color:light-dark(#884e00,#f0d45a)}
 
 html body .journal [data-tone]{--accent:var(--link-color)}
 html body .journal .intro h1 span,html body .journal .launch [data-tone] span,html body .journal .feature .category,

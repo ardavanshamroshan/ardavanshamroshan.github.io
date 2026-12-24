@@ -1,6 +1,6 @@
 // The same ordered trail is rendered at build time for static, Vue and MkDocs pages.
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const packages = ['filament-file-explorer','pydd','pydump']
+export const packages = ['filament-file-explorer','pydd','pydump']
 
 export function ancestry(repo,fa) {
   const root=fa?'/fa/':'/'
@@ -25,6 +25,11 @@ export function readerTrail(repo,home,name,page,fa,sidebar,patterns) {
   const add=(en,ir,path)=>parents.push([t(en,ir),home+path])
   let title=page.isNotFound?t('Page not found','صفحه پیدا نشد'):page.title
   if(page.isNotFound)return breadcrumb(parents,title,fa)
+  if (packages.includes(repo)) {
+    const route = '/' + page.relativePath.replace(/index\.md$/, '')
+    const group = sidebar.find(g => g.items?.some(i => i.link === route))
+    if (group?.section) parents.push([group.text,home+'#'+group.section])
+  }
   if (repo==='database-engineering-fundumentals' && path.startsWith('fundamentals/') && path!=='fundamentals/index') {
     add('Labs','آزمایش‌ها','fundamentals/')
   }

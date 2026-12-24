@@ -1,5 +1,5 @@
 <script setup>
-import { readerTrail } from './breadcrumbs.mjs'
+import { readerTrail, packages } from './breadcrumbs.mjs'
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
@@ -12,25 +12,36 @@ const fa = computed(() => lang.value.startsWith('fa'))
 const isHome = computed(() => frontmatter.value.layout === 'home')
 const base = withBase('/')
 const repo = base.split('/').filter(Boolean).pop()
+const isPackage = packages.includes(repo)
 const patternLesson = computed(() => repo==='system-design' && /^(?:fa\/)?design\/(?:design-patterns\.md|principles\.md|gof\/)/.test(page.value.relativePath))
 const courseUrl = computed(() => patternLesson.value ? (fa.value?'/designpatterns/fa/':'/designpatterns/') : withBase(fa.value ? '/fa/' : '/'))
 const trail = computed(() => readerTrail(repo, withBase(fa.value ? '/fa/' : '/'),
   theme.value.siteTitle || site.value.title, page.value, fa.value, theme.value.sidebar, patternLesson.value))
+const indexLabel = computed(() => isPackage
+  ? (fa.value ? 'فهرست مستندات' : 'Package index')
+  : (fa.value ? 'فهرست درس‌ها' : 'Course index'))
+const trackLabel = computed(() => isPackage
+  ? (fa.value ? 'بسته‌ها' : 'Packages')
+  : (fa.value ? 'دوره‌ها' : 'Courses'))
 const alternate = computed(() => {
-  if (!site.value.locales?.fa) return ''
+  if (page.value.isNotFound || !site.value.locales?.fa) return ''
   const path = page.value.relativePath.replace(/^fa\//,'').replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
   return withBase((fa.value ? '/' : '/fa/') + path)
 })
 // Reader tabs always land inside a lesson. Patterns shares the Systems build.
 const activeTrack = computed(() => patternLesson.value ? 'patterns' : project(repo))
-const tracks = [
+const tracks = isPackage ? [
+  ['filament','File Explorer','File Explorer','/filament-file-explorer/guide/explorer/'],
+  ['pydd','pydd','pydd','/pydd/getting-started/'],
+  ['pydump','pydump','pydump','/pydump/getting-started/']
+] : [
   ['data', 'Data', 'داده', '/database-engineering-fundumentals/fundamentals/'],
   ['systems', 'Systems', 'سیستم', '/system-design/labs/notification'],
   ['patterns', 'Patterns', 'الگوها', '/system-design/design/design-patterns'],
   ['ai', 'AI Skills', 'هوش مصنوعی', '/ai-skills/getting-started']
 ]
 function lesson(path) {
-  return fa.value ? path.replace(/^\/(system-design|ai-skills)\//,'/$1/fa/') : path
+  return fa.value ? path.replace(/^\/(system-design|ai-skills|pydd|pydump)\//,'/$1/fa/') : path
 }
 function refreshIcon() {
   const links=document.querySelectorAll('head link[rel="icon"],head link[rel="apple-touch-icon"]')
@@ -66,15 +77,9 @@ function choose(event){
 const copied=ref('')
 async function copyMarkdown(){
   try{
-    const article=document.querySelector('.vp-doc').cloneNode(true)
-    article.querySelectorAll('button,.header-anchor,.line-numbers-wrapper,.lang').forEach(el=>el.remove())
-    article.querySelectorAll('pre').forEach(el=>el.replaceWith('\n```\n'+el.textContent+'\n```\n'))
-    article.querySelectorAll('a[href]').forEach(el=>el.replaceWith('['+el.textContent+']('+el.href+')'))
-    article.querySelectorAll('code').forEach(el=>el.replaceWith('`'+el.textContent+'`'))
-    article.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(el=>el.prepend('#'.repeat(Number(el.tagName[1]))+' '))
-    article.querySelectorAll('li').forEach(el=>el.prepend('- '))
-    article.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6').forEach(el=>el.append('\n\n'))
-    await navigator.clipboard.writeText(article.textContent.trim())
+    const source = await fetch(withBase('/reader-source/' + page.value.relativePath))
+    if (!source.ok) throw Error(source.statusText)
+    await navigator.clipboard.writeText(await source.text())
     copied.value=fa.value?'کپی شد':'Copied'
   }catch{copied.value=fa.value?'کپی نشد':'Copy unavailable'}
   setTimeout(()=>{copied.value=''},1800)
@@ -94,12 +99,12 @@ async function copyMarkdown(){
       <nav class="VPNavBarMenu library-links" :aria-label="fa?'کتابخانهٔ توسعه‌دهنده':'Developer library'" v-html="navigation(fa,repo)" />
     </template>
     <template #nav-bar-content-after>
-      <a class="reader-study-link" :href="courseUrl" target="_self">{{ fa?'فهرست درس‌ها':'Course index' }}</a>
+      <a class="reader-study-link" :href="courseUrl" target="_self">{{ indexLabel }}</a>
     </template>
     <template #doc-before>
       <div class="lang-tabs">
         <Teleport :disabled="!mobileTarget" :to="mobileTarget || 'body'">
-          <nav class="reader-doc-controls" :aria-label="fa?'دوره‌ها':'Courses'">
+          <nav class="reader-doc-controls" :aria-label="trackLabel">
             <a v-for="[key,en,ir,path] in tracks" :key="key" class="reader-track" :data-tone="key"
                :aria-current="activeTrack===key?'page':undefined" target="_self" :href="lesson(path)">{{ fa?ir:en }}</a>
             <label v-if="alternate" class="reader-edition-select">
@@ -112,7 +117,7 @@ async function copyMarkdown(){
     </template>
     <template #not-found>
       <main class="missing-page"><div v-html="trail" /><h1>404</h1>
-        <a :href="courseUrl">{{ fa?'فهرست درس‌ها':'Course index' }}</a>
+        <a :href="courseUrl">{{ indexLabel }}</a>
       </main>
     </template>
     <template #aside-outline-before>

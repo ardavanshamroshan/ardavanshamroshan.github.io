@@ -5,7 +5,7 @@ import { ancestry, breadcrumb } from './breadcrumbs.mjs'
 // The journal and course indexes share the same markup as Software Engineering.
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const git = 'https://github.com/ardavanshamroshan'
-const projects = {
+export const projects = {
   "system-design": "systems",
   "database-engineering-fundumentals": "data",
   "designpatterns": "patterns",
