@@ -109,6 +109,18 @@
           "https://github.com/ardavanshamroshan/laravel-quality"
         ],
         [
+          "FastAPI Quality",
+          "Trace a database call from an async endpoint and check whether it blocks the event loop.",
+          "8 AI skills",
+          "/ai-skills/skills/fastapi-quality"
+        ],
+        [
+          "Persian Content & RTL UI",
+          "Edit Persian copy and check how commands and file paths appear in right-to-left layouts.",
+          "AI skill",
+          "/ai-skills/skills/persian-rtl-ui"
+        ],
+        [
           "iSib Store",
           "Follow a checkout retry through a distributed commerce system.",
           "Case study",
