@@ -106,7 +106,7 @@
           "Laravel Quality",
           "Run the Eloquent orders example and review a pull request for repeated queries.",
           "AI skill",
-          "https://github.com/ardavanshamroshan/laravel-quality"
+          "/ai-skills/skills/laravel-quality"
         ],
         [
           "FastAPI Quality",
