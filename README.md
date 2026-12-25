@@ -25,11 +25,11 @@ To add a resource, edit [the catalog](template/labs.json) and use a stable, uniq
 | Task | Try this |
 | --- | --- |
 | Attach files to a Filament record | [Filament File Explorer](https://ardavanshamroshan.github.io/filament-file-explorer/) |
-| Find an Eloquent N+1 query | [Laravel Quality](https://github.com/ardavanshamroshan/laravel-quality) and its [runnable example](https://github.com/ardavanshamroshan/laravel-quality/tree/main/examples/orders) |
+| Find an Eloquent N+1 query | [Laravel Quality](https://ardavanshamroshan.github.io/ai-skills/skills/laravel-quality) and its [runnable example](https://github.com/ardavanshamroshan/laravel-quality/tree/main/examples/orders) |
 | Explore distributed systems | [Checkout retries](https://github.com/ardavanshamroshan/isib-store) and [replica lag in Laravel for Go](https://github.com/laravel/go-framework/pull/730) |
 | Inspect a Python object | [pydd in the browser](https://ardavanshamroshan.github.io/pydd/) or [pydump in a terminal](https://ardavanshamroshan.github.io/pydump/) |
 | Study a transaction | [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/) and [System Design](https://ardavanshamroshan.github.io/system-design/) |
-| Explore AI workflows | [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://github.com/ardavanshamroshan/model-routing) |
+| Explore AI workflows | [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://ardavanshamroshan.github.io/ai-skills/skills/model-routing) |
 
 ## Shared documentation kit
 

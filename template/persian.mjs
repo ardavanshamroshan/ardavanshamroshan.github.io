@@ -36,7 +36,9 @@ const patterns={
     'Five SOLID examples':['پنج مثال از اصول SOLID','مثال‌های پایتون را اجرا و رفتار آن‌ها را مقایسه کنید.','GitHub']
   }
 }
-const local=url=>url.replace(/^\/(engineering-playground|system-design|designpatterns|ai-skills|pydd|pydump)\//,'/$1/fa/')
+const local=url=>url==='https://github.com/ardavanshamroshan/isib-store'
+  ? url+'/blob/main/README.fa.md'
+  : url.replace(/^\/(engineering-playground|system-design|designpatterns|ai-skills|pydd|pydump)\//,'/$1/fa/')
 export function persian(source,repo) {
   const copy=repo?patterns:library
   return {
