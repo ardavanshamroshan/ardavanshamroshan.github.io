@@ -4,7 +4,9 @@
 
 # Ardavan Shamroshan’s packages and guides
 
-[Browse the live directory](https://ardavanshamroshan.github.io/) · [GitHub profile](https://github.com/ardavanshamroshan) · [Portfolio](https://ardavanshamroshan.ir/)
+[Browse the live directory](https://ardavanshamroshan.github.io/) · [GitHub profile](https://github.com/ardavanshamroshan) · [Portfolio](https://ardavanshamroshan.ir/) · [معرفی فارسی](README.fa.md)
+
+I collect the experiments, tools and design decisions from my backend work here. The courses include runnable SQL and Python examples. The project guides show how I build Laravel and FastAPI applications and work with coding agents.
 
 ## Free GitHub courses
 
@@ -30,6 +32,9 @@ To add a resource, edit [the catalog](template/labs.json) and use a stable, uniq
 | Inspect a Python object | [pydd in the browser](https://ardavanshamroshan.github.io/pydd/) or [pydump in a terminal](https://ardavanshamroshan.github.io/pydump/) |
 | Study a transaction | [Database Engineering](https://ardavanshamroshan.github.io/database-engineering-fundumentals/) and [System Design](https://ardavanshamroshan.github.io/system-design/) |
 | Explore AI workflows | [AI Skills](https://ardavanshamroshan.github.io/ai-skills/) and [Model Routing](https://ardavanshamroshan.github.io/ai-skills/skills/model-routing) |
+| Audit and refactor a FastAPI service | [FastAPI Quality](https://ardavanshamroshan.github.io/ai-skills/skills/fastapi-quality) |
+| Edit Persian content and check page layout | [Persian Content & RTL UI](https://ardavanshamroshan.github.io/ai-skills/skills/persian-rtl-ui) |
+| Generate a modular FastAPI application | [Forge Kit](https://github.com/ardavanshamroshan/forge-kit), [Forge Runtime](https://github.com/ardavanshamroshan/forge-runtime) and [Forge Console](https://github.com/ardavanshamroshan/forge-console) |
 
 ## Shared documentation kit
 

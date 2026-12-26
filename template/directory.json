@@ -1,6 +1,6 @@
 {
   "title": "Developer library",
-  "description": "Explore free courses, open-source packages and practical guides by Ardavan Shamroshan. Start with a lab.",
+  "description": "I share what I learn building backend systems, from SQL experiments and design decisions to open-source tools for Laravel, FastAPI and AI agents.",
   "cta": [
     "Browse courses",
     "#learning"
@@ -57,7 +57,7 @@
         ],
         [
           "AI Skills",
-          "Review a Laravel change, measure the query count and explore workflows for Codex and Cursor.",
+          "Try the Codex and Cursor skills I use to audit projects, refactor Laravel and FastAPI code, and edit bilingual docs.",
           "Laravel · AI",
           "/ai-skills/"
         ]
@@ -104,25 +104,25 @@
         ],
         [
           "Laravel Quality",
-          "Run the Eloquent orders example and review a pull request for repeated queries.",
+          "Audit Laravel modules, clean up PHP, refactor shared logic and write regression tests with ten independent skills.",
           "AI skill",
           "/ai-skills/skills/laravel-quality"
         ],
         [
           "FastAPI Quality",
-          "Trace a database call from an async endpoint and check whether it blocks the event loop.",
+          "Trace blocking calls, refactor repeated queries and plan API migrations with eight Python and FastAPI skills.",
           "8 AI skills",
           "/ai-skills/skills/fastapi-quality"
         ],
         [
           "Persian Content & RTL UI",
-          "Edit Persian copy and check how commands and file paths appear in right-to-left layouts.",
+          "Edit Persian prose, fix right-to-left layouts or check both on a bilingual page with code and file paths.",
           "AI skill",
           "/ai-skills/skills/persian-rtl-ui"
         ],
         [
           "iSib Store",
-          "Follow a checkout retry through a distributed commerce system.",
+          "See how I connected stock locks, payment webhooks and queued delivery in a modular Laravel store. Retry a purchase without a second order.",
           "Case study",
           "https://github.com/ardavanshamroshan/isib-store"
         ],
@@ -134,9 +134,27 @@
         ],
         [
           "Model Routing",
-          "Choose a model and reasoning level for a coding task, then review the recommendation.",
+          "Get a model and reasoning recommendation based on scope, uncertainty and the cost of a mistake. You choose the settings.",
           "AI skill",
           "/ai-skills/skills/model-routing"
+        ],
+        [
+          "Forge Kit",
+          "Generate a modular FastAPI project with async SQLAlchemy, Alembic and Redis. Start with the shop API and check its health route.",
+          "FastAPI · Python",
+          "https://github.com/ardavanshamroshan/forge-kit"
+        ],
+        [
+          "Forge Runtime",
+          "Explore the shared core I wrote for FastAPI. Follow service registration, application startup and authorization through providers and policies.",
+          "Python core",
+          "https://github.com/ardavanshamroshan/forge-runtime"
+        ],
+        [
+          "Forge Console",
+          "Create modules and models, inspect routes and run migrations with the Typer CLI I built for Forge projects.",
+          "Python CLI",
+          "https://github.com/ardavanshamroshan/forge-console"
         ]
       ]
     }

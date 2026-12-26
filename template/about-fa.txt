@@ -3,7 +3,7 @@
           <img src="/assets/images/me-320.webp" width="320" height="200" decoding="async" fetchpriority="low" alt="Ardavan Shamroshan" loading="lazy">
         </span>
         <div><h2><bdi>Ardavan Shamroshan<span>.</span></bdi></h2>
-          <p>با <bdi>Go</bdi> و <bdi>Laravel</bdi> سیستم‌های توزیع‌شده می‌سازم. اینجا ابزارها و مثال‌های قابل اجرا از تجربه‌ام در توسعهٔ بک‌اند را به اشتراک می‌گذارم.</p>
+          <p>با <bdi>Go</bdi>، لاراول و <bdi>FastAPI</bdi> سیستم‌های توزیع‌شده می‌سازم. پرسش‌هایی را که در کارم پیش می‌آیند به تمرین‌های قابل اجرا تبدیل می‌کنم، از تکرار درخواست خرید تا پیدا کردن علت کندی یک کوئری.</p>
           <div class="links"><a href="https://ardavanshamroshan.ir/">نمونه‌کارها ↖</a><a href="https://github.com/ardavanshamroshan">GitHub ↖</a><a href="https://youtube.com/@larapods">Larapods ↖</a><a href="mailto:ardavanshamroshan@yahoo.com">ایمیل ↖</a><a href="mailto:shamroshanardavan@gmail.com">Gmail ↖</a></div>
         </div>
       </section>

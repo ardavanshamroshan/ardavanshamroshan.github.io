@@ -6,7 +6,7 @@
     <title>Ardavan Shamroshan — Open Source &amp; Software Engineering</title>
     <meta
       name="description"
-      content="Explore Ardavan Shamroshan’s software engineering courses, Laravel packages, Python tools and AI skills."
+      content="Explore Ardavan Shamroshan’s database labs, system design courses, Laravel and FastAPI projects, and AI skills for Codex and Cursor."
     />
     <meta property="og:title" content="Ardavan Shamroshan — Open Source &amp; Software Engineering" />
     <meta
